@@ -882,7 +882,7 @@ body.theme-paper .disclaimer-note{color:#9c9080}
   </div>
 </div>
 
-<script src="data.js"></script>
+<script src="data.min.js"></script>
 <script>
 /* 防iframe嵌套(meta中frame-ancestors不生效,用JS兜底) */
 try{if(window.top!==window.self){window.top.location=window.location;}}catch(e){}
@@ -2823,5 +2823,13 @@ function tutNext(){if(tutIdx<tutImgs.length-1){tutIdx++;tutShow();}}
 </div>
 <div class="toast" id="toast"></div>
 <button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到顶部</button>
+<script>
+/* 离线缓存：二次访问秒开，网络优先保证歌曲数据更新 */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
