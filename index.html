@@ -1146,8 +1146,7 @@ function renderPlaylists(){
           '<div class="pl-name" onclick="togglePlName(this)">'+escHtml(items[i].name)+'</div>'+
           '<div class="pl-time">歌单 #'+(items.length-i)+'</div>'+
           '<div class="pl-btns">'+
-            '<a class="pl-btn" href="'+items[i].quark.replace(/&/g,'&amp;')+'" target="_blank"><img class="btn-ico" src="img/quark.png" alt="" aria-hidden="true">点击下载</a>'+
-            (items[i].baidu?'<a class="pl-btn pl-btn-baidu" href="'+items[i].baidu.replace(/&/g,'&amp;')+'" target="_blank"><img class="btn-ico" src="img/baidu.png" alt="" aria-hidden="true">备用下载</a>':'')+
+            '<a class="pl-btn" href="'+items[i].quark.replace(/&/g,'&amp;')+'" target="_blank"><img class="btn-ico" src="img/quark.png" alt="" aria-hidden="true">下载合集</a>'+
           '</div>'+
         '</div>'+
       '</div>';
@@ -1173,8 +1172,7 @@ function filterPlaylists(){
         '<div class="pl-name" onclick="togglePlName(this)">'+escHtml(filtered[i].name)+'</div>'+
         '<div class="pl-time">歌单 #'+(items.indexOf(filtered[i])+1)+'</div>'+
         '<div class="pl-btns">'+
-          '<a class="pl-btn" href="'+filtered[i].quark.replace(/&/g,'&amp;')+'" target="_blank"><img class="btn-ico" src="img/quark.png" alt="" aria-hidden="true">点击下载</a>'+
-          (filtered[i].baidu?'<a class="pl-btn pl-btn-baidu" href="'+filtered[i].baidu.replace(/&/g,'&amp;')+'" target="_blank"><img class="btn-ico" src="img/baidu.png" alt="" aria-hidden="true">备用下载</a>':'')+
+          '<a class="pl-btn" href="'+filtered[i].quark.replace(/&/g,'&amp;')+'" target="_blank"><img class="btn-ico" src="img/quark.png" alt="" aria-hidden="true">下载合集</a>'+
         '</div>'+
       '</div>'+
     '</div>');
@@ -2259,8 +2257,8 @@ function singerRowHTML(sn){
   return '<div class="singer-row" id="singer-row-'+encodeURIComponent(sn)+'">'+
     av+
     '<div class="singer-row-name">'+escHtml(sn)+'</div>'+
-    '<a class="singer-row-btn" href="'+escAttr(quark).replace(/&/g,'&amp;')+'" target="_blank"><img class="btn-ico" src="img/quark.png" alt="" aria-hidden="true">点击下载</a>'+
-    (baidu ? '<a class="singer-row-btn baidu" href="'+escAttr(baidu).replace(/&/g,'&amp;')+'" target="_blank"><img class="btn-ico" src="img/baidu.png" alt="" aria-hidden="true">备用下载</a>' : '<span class="singer-row-btn disabled">备用暂无</span>')+
+    '<a class="singer-row-btn" href="'+escAttr(quark).replace(/&/g,'&amp;')+'" target="_blank"><img class="btn-ico" src="img/quark.png" alt="" aria-hidden="true">下载地址1</a>'+
+    (baidu ? '<a class="singer-row-btn baidu" href="'+escAttr(baidu).replace(/&/g,'&amp;')+'" target="_blank"><img class="btn-ico" src="img/baidu.png" alt="" aria-hidden="true">下载地址2</a>' : '<span class="singer-row-btn disabled">备用暂无</span>')+
   '</div>';
 }
 function renderSingerPage(){
