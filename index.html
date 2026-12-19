@@ -867,15 +867,11 @@ body,body.dark,body.theme-paper,body.dark.theme-violet,body[data-t]{
   .song-main{flex:1;min-width:0;gap:2px}
   .song-name-col{font-size:14px;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35;word-break:break-all}
   .song-singer-col{font-size:11px;color:var(--cv-sub)}
-  .song-size-col{flex:0 0 48px;font-size:11px;color:var(--cv-accent)}
-  .sz-unit{display:none}
-  .download-btn{min-width:0!important;width:32px!important;height:32px!important;padding:0!important;justify-content:center}
-  .dl-label{display:none}
+  .song-size-col{flex:0 0 64px;font-size:11px;color:var(--cv-accent)}
 }
 @media (max-width:420px){
   .song-name-col{font-size:13px}
-  .song-size-col{flex:0 0 44px;font-size:10px}
-  .sz-unit{display:none}
+  .song-size-col{flex:0 0 58px;font-size:10px}
   .tab-btn{padding:7px 4px!important;font-size:12px!important}
 }
 </style>
@@ -2674,7 +2670,6 @@ function doSearch() {
   setTimeout(function() {
     var results = _matchQuery(query);
     renderResults(results, query);
-    renderSimilarBar(query);
     addHistory(query, 'single');
   }, 150);
 }
@@ -2889,35 +2884,6 @@ function skeletonHTML(){
   return h;
 }
 
-function similarSingers(query){
-  var qc = cleanStr(query);
-  var target = null;
-  var keys = Object.keys(songDB);
-  for(var i=0;i<keys.length;i++){ if(cleanStr(keys[i])===qc){ target=keys[i]; break; } }
-  if(!target) return [];
-  var fl = getFL(target);
-  var same = [];
-  for(var i=0;i<keys.length;i++){ if(keys[i]!==target && getFL(keys[i])===fl) same.push(keys[i]); }
-  same.sort(function(a,b){ return (singerPopularity[b]||0)-(singerPopularity[a]||0); });
-  return same.slice(0,8);
-}
-function renderSimilarBar(query){
-  var sims = similarSingers(query);
-  if(sims.length===0) return;
-  var container = document.getElementById('resultsContainer');
-  var bar = document.getElementById('similarBar');
-  if(!bar){
-    bar = document.createElement('div');
-    bar.id = 'similarBar';
-    bar.className = 'similar-bar';
-    container.insertBefore(bar, container.firstChild);
-  }
-  var html = '<span class="similar-label">相关歌手：</span>';
-  for(var i=0;i<sims.length;i++){
-    html += '<span class="similar-tag" onclick="quickSearch(\''+escAttr(sims[i])+'\')">'+escHtml(sims[i])+'</span>';
-  }
-  bar.innerHTML = html;
-}
 function doDownload(name, singer, link) {
   window.open(link, '_blank');
 }
