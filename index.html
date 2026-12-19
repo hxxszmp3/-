@@ -858,6 +858,10 @@ body,body.dark,body.theme-paper,body.dark.theme-violet,body[data-t]{
 /* 批量页统计文字在窄屏被挤成竖排：改为自动换行、不压缩 */
 .batch-results>div:first-child{display:block!important;line-height:1.6!important;font-size:13px!important;word-break:break-word!important}
 .batch-results .copy-all-btn{display:inline-block!important;margin:8px 0!important}
+/* 回到顶部按钮：跟随当前主题强调色 */
+#backTop,body #backTop{background:linear-gradient(135deg,var(--cv-accent),var(--cv-accent-dk))!important;color:var(--cv-on)!important;box-shadow:0 2px 12px var(--cv-soft)!important;border:none!important;display:none;align-items:center;justify-content:center}
+#backTop svg{width:20px;height:20px;display:block}
+#backTop:hover{opacity:.85;transform:translateY(-2px)}
 
 /* ===== 手机端优化：歌名完整显示 + 大小列保留（紧凑格式） ===== */
 @media (max-width:640px){
@@ -2921,7 +2925,7 @@ function escAttr(s) {
   }
 })();
 
-window.addEventListener('DOMContentLoaded',function(){window.addEventListener('scroll',function(){var b=document.getElementById('backTop');if(b)b.style.display=window.scrollY>400?'block':'none';});
+window.addEventListener('DOMContentLoaded',function(){window.addEventListener('scroll',function(){var b=document.getElementById('backTop');if(b)b.style.display=window.scrollY>400?'flex':'none';});
 renderPlaylists();
   var st=localStorage.getItem('activeTab')||'singer';
   if(st==='singer')renderSingerCollection();
@@ -2963,7 +2967,7 @@ function tutNext(){if(tutIdx<tutImgs.length-1){tutIdx++;tutShow();}}
   <div class="tut-dots" id="tutDots"></div>
 </div>
 <div class="toast" id="toast"></div>
-<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到顶部</button>
+<button id="backTop" title="回到顶部" aria-label="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg></button>
 <script>
 /* 离线缓存：二次访问秒开，网络优先保证歌曲数据更新 */
 if ('serviceWorker' in navigator) {
