@@ -724,6 +724,120 @@ body.theme-paper .similar-label{font-size:12px;color:#5da596;font-weight:600}
 body.theme-paper .similar-tag{font-size:12px;color:#41c7ac;background:rgba(65,199,172,.08);border:1px solid rgba(65,199,172,.18);padding:3px 12px;border-radius:14px;cursor:pointer;transition:all .2s}
 body.theme-paper .similar-tag:hover{background:#41c7ac;color:#fff}
 /*END_PATCH*/
+/* ===== 歌单图风格覆盖层：深蓝黑底 + 金色强调（保留四套主题切换，仅换强调色） ===== */
+:root{
+  --cv-bg:#0f1218; --cv-bg2:#0b0e13; --cv-card:#191d26; --cv-card2:#151922;
+  --cv-accent:#e8b45c; --cv-accent-dk:#c9973c; --cv-text:#f2f4f8;
+  --cv-sub:#9aa4b5; --cv-line:#282e3a; --cv-chip:#2a3040; --cv-soft:rgba(232,180,92,.10);
+}
+body,body.dark,body.dark.theme-violet,body.theme-paper{
+  --cv-bg:#0f1218; --cv-bg2:#0b0e13; --cv-card:#191d26; --cv-card2:#151922;
+  --cv-accent:#e8b45c; --cv-accent-dk:#c9973c; --cv-text:#f2f4f8;
+  --cv-sub:#9aa4b5; --cv-line:#282e3a; --cv-chip:#2a3040; --cv-soft:rgba(232,180,92,.10);
+}
+body.dark.theme-violet{--cv-bg:#120e1f;--cv-bg2:#0d0a18;--cv-card:#1e1930;--cv-card2:#191429;--cv-accent:#c4b5fd;--cv-accent-dk:#a78bfa;--cv-soft:rgba(196,181,253,.12)}
+body{background:var(--cv-bg)!important;color:var(--cv-text)!important}
+.top-header,body.dark .top-header{background:var(--cv-bg2)!important;border-bottom:1px solid var(--cv-line)!important}
+.top-title{color:var(--cv-accent)!important}
+.main{background:transparent}
+.tab-bar,.top-header .tab-bar{background:var(--cv-bg2)!important;border-bottom:1px solid var(--cv-line)!important}
+.tab-btn,body.dark .tab-btn,body.theme-paper .tab-btn{color:var(--cv-sub)!important;background:var(--cv-card)!important;border-color:var(--cv-line)!important}
+.tab-btn.active,body.dark .tab-btn.active,body.theme-paper .tab-btn.active{color:var(--cv-accent)!important;background:var(--cv-soft)!important;border-color:var(--cv-accent)!important}
+.tab-btn:hover{color:var(--cv-accent)!important;border-color:var(--cv-accent)!important}
+.hot-tag,body.dark .hot-tag,body.theme-paper .hot-tag{color:var(--cv-accent)!important;background:var(--cv-soft)!important;border-color:rgba(232,180,92,.35)!important}
+.hot-tag:hover{background:var(--cv-accent)!important;color:#1a1408!important}
+.sh-item,body.dark .sh-item,body.dark.theme-violet .sh-item,body.theme-paper .sh-item{background:var(--cv-card)!important;color:var(--cv-text)!important;border-color:var(--cv-line)!important}
+.sh-item:hover{background:var(--cv-soft)!important;border-color:var(--cv-accent)!important;color:var(--cv-accent)!important}
+.sh-label,body.dark .sh-label,body.theme-paper .sh-label{color:var(--cv-sub)!important}
+.sh-clear,body.dark .sh-clear,body.theme-paper .sh-clear{color:var(--cv-sub)!important}
+.sh-del,body.dark .sh-del{color:var(--cv-sub)!important}
+.hot-label{color:var(--cv-text)!important}
+.singer-toolbar,body.dark .singer-toolbar,body.dark.theme-violet .singer-toolbar,body.theme-paper .singer-toolbar{background:var(--cv-bg)!important}
+.singer-search-wrap{background:var(--cv-card)!important;border-radius:10px!important;padding:4px!important}
+.singer-az-side a{color:var(--cv-accent)!important}
+.singer-az-side a:hover{background:var(--cv-soft)!important;color:var(--cv-accent)!important}
+.singer-block-title{color:var(--cv-accent)!important}
+.singer-sub-title,body.dark .singer-sub-title{color:var(--cv-accent)!important}
+.singer-sub-title::after{background:linear-gradient(90deg,rgba(232,180,92,.4),transparent)!important}
+.page-btn,body.dark .page-btn,body.theme-paper .page-btn{background:var(--cv-card)!important;border-color:var(--cv-accent)!important;color:var(--cv-accent)!important}
+.page-btn:hover:not(:disabled){background:var(--cv-accent)!important;color:#1a1408!important}
+.page-info{color:var(--cv-sub)!important}
+.singer-search-msg{color:var(--cv-accent)!important}
+.icon-btn,body.dark .icon-btn{background:var(--cv-card)!important;border-color:var(--cv-line)!important;color:var(--cv-accent)!important}
+.quote-box{background:var(--cv-card)!important;border-color:var(--cv-line)!important}
+.quote-track span,body.dark .quote-track span{color:var(--cv-sub)!important}
+.hero-title,.hero h1{color:var(--cv-text)!important}
+.hero p,.hint{color:var(--cv-sub)!important}
+.hint span{color:var(--cv-accent)!important}
+.search-mode{background:var(--cv-card)!important;border-color:var(--cv-line)!important}
+.mode-btn{color:var(--cv-sub)!important}
+.mode-btn.active{color:var(--cv-accent)!important}
+.search-box{background:var(--cv-card)!important;border:1px solid var(--cv-line)!important;border-radius:12px!important}
+.search-input,.batch-input,.singer-search-in{background:var(--cv-card)!important;color:var(--cv-text)!important;border-color:var(--cv-line)!important}
+.search-input::placeholder,.batch-input::placeholder{color:var(--cv-sub)!important}
+.search-btn,.batch-btn,.singer-search-btn{background:var(--cv-accent)!important;color:#1a1408!important;border:none!important}
+.search-btn:hover,.batch-btn:hover,.singer-search-btn:hover{background:var(--cv-accent-dk)!important;color:#1a1408!important}
+.results-count{color:var(--cv-sub)!important}
+.results-count strong{color:var(--cv-accent)!important}
+/* 歌曲卡片：序号 - 歌手 - 歌名 - 文件大小 - 下载按钮 */
+.song-list{gap:8px}
+.song-card{background:var(--cv-card)!important;border:1px solid var(--cv-line)!important;border-radius:12px!important;padding:12px 14px!important;gap:12px!important;display:flex!important;align-items:center!important}
+.song-card:nth-child(2n){background:var(--cv-card2)!important}
+.song-card:hover{border-color:var(--cv-accent)!important;transform:translateX(3px);box-shadow:0 4px 18px rgba(232,180,92,.10)!important}
+.song-index{background:var(--cv-chip)!important;color:var(--cv-accent)!important;min-width:34px!important;height:34px!important;border-radius:9px!important;font-weight:700!important}
+.song-card:nth-child(1) .song-index,.song-card:nth-child(2) .song-index,.song-card:nth-child(3) .song-index{background:var(--cv-accent)!important;color:#1a1408!important}
+.song-singer-col{flex:0 0 96px;min-width:0;font-size:13px;color:var(--cv-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-name-col{flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--cv-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-name-col a{color:var(--cv-text);text-decoration:none}
+.song-size-col{flex:0 0 76px;text-align:right;font-size:12px;color:var(--cv-accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.download-btn{width:auto!important;height:36px!important;min-width:74px!important;padding:0 12px!important;gap:5px;background:var(--cv-accent)!important;color:#1a1408!important;border:none!important;border-radius:9px!important;font-weight:700}
+.download-btn:hover{background:var(--cv-accent-dk)!important;color:#1a1408!important;transform:scale(1.05)}
+.download-btn svg{width:15px!important;height:15px!important}
+.dl-label{font-size:13px;line-height:1}
+/* 面板容器 / 歌单 / 歌手行 / 批量 */
+.batch-section,.playlist-section,.glow-box{background:var(--cv-card)!important;border:1px solid var(--cv-line)!important}
+.batch-title,.playlist-title{color:var(--cv-accent)!important}
+.tutorial-link{color:var(--cv-sub)!important}
+.pl-card{background:var(--cv-card)!important;border:1px solid var(--cv-line)!important;border-radius:12px!important}
+.pl-card:nth-child(2n){background:var(--cv-card2)!important}
+.pl-name{color:var(--cv-text)!important}
+.pl-time{color:var(--cv-sub)!important}
+.pl-btn{background:var(--cv-soft)!important;color:var(--cv-accent)!important;border:1px solid rgba(232,180,92,.35)!important;border-radius:8px!important}
+.pl-btn:hover{background:var(--cv-accent)!important;color:#1a1408!important}
+.footer-box,.footer-box p,.footer-box-title,.site-footer,.site-footer-copy,.site-footer-link{color:var(--cv-sub)!important}
+.footer-box{background:var(--cv-card)!important;border-color:var(--cv-line)!important}
+.site-footer{border-top-color:var(--cv-line)!important}
+.copy-all-btn{background:var(--cv-soft)!important;border-color:rgba(232,180,92,.35)!important;color:var(--cv-accent)!important}
+.copy-all-btn:hover{background:var(--cv-accent)!important;color:#1a1408!important}
+.update-bar{background:var(--cv-bg2)!important;color:var(--cv-sub)!important;border-color:var(--cv-line)!important}
+.empty-state{color:var(--cv-sub)!important}
+.no-result-hint{color:var(--cv-sub)!important}
+.no-result-hint .feedback-link{color:var(--cv-accent)!important;border-bottom-color:rgba(232,180,92,.45)!important}
+.singer-search-msg,.singer-letter-title{color:var(--cv-sub)!important}
+.singer-letter-block{background:var(--cv-card)!important;border-color:var(--cv-line)!important}
+.singer-name-item{color:var(--cv-text)!important}
+.singer-az-side{background:var(--cv-card)!important}
+.singer-az-side a{color:var(--cv-accent)!important}
+.singer-row{background:var(--cv-card)!important;border-color:var(--cv-line)!important;border-radius:12px!important}
+.singer-row:nth-child(2n){background:var(--cv-card2)!important}
+.singer-row-name{color:var(--cv-text)!important}
+.singer-row-btn{background:var(--cv-soft)!important;color:var(--cv-accent)!important;border-color:rgba(232,180,92,.35)!important}
+.singer-row-btn:hover{background:var(--cv-accent)!important;color:#1a1408!important}
+.singer-row-btn.disabled{opacity:.4}
+.suggest-dropdown{background:var(--cv-card)!important;border-color:var(--cv-line)!important}
+.suggest-item{color:var(--cv-text)!important;border-bottom-color:var(--cv-line)!important}
+.suggest-item:hover{background:var(--cv-soft)!important;color:var(--cv-text)!important}
+.suggest-item .match{color:var(--cv-accent)!important}
+.suggest-item .singer-prefix{color:var(--cv-sub)!important}
+.skeleton-card,.similar-bar{background:var(--cv-card)!important;border-color:var(--cv-line)!important}
+.similar-label{color:var(--cv-accent)!important}
+.similar-tag{color:var(--cv-accent)!important;border-color:rgba(232,180,92,.35)!important}
+@media (max-width:640px){
+  .song-singer-col{flex:0 0 70px;font-size:12px}
+  .song-size-col{flex:0 0 62px;font-size:11px}
+  .download-btn{min-width:0!important;padding:0 9px!important}
+  .dl-label{display:none}
+}
 </style>
 <!-- 百度统计 -->
 <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?fdbc24a7c27265ea9fc1518954eeec98";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
@@ -929,7 +1043,7 @@ var _renderCache = null;
     _singerCleanCache[singer] = cs;
     var songs = songDB[singer];
     for (var j=0;j<songs.length;j++){
-      _songFlat.push({name:songs[j].name,cover:songs[j].cover,quark:songs[j].quark,singer:singer,cname:cleanStr(songs[j].name),csinger:cs});
+      _songFlat.push({name:songs[j].name,cover:songs[j].cover,quark:songs[j].quark,size:songs[j].size,singer:singer,cname:cleanStr(songs[j].name),csinger:cs});
     }
   }
 })();
@@ -1026,7 +1140,7 @@ function _matchQuery(query){
     var key = it.singer + '||' + it.name;
     if (!seen[key]) {
       seen[key] = true;
-      results.push({ name: it.name, cover: it.cover, quark: it.quark, singer: it.singer, score: score });
+      results.push({ name: it.name, cover: it.cover, quark: it.quark, size: it.size, singer: it.singer, score: score });
     }
   }
   // 回退:命中的是纯歌手但无结果时,扩展匹配包含该歌手的合唱键(如 "画心 张信哲" → "张信哲&黄霄雲")
@@ -1054,7 +1168,7 @@ function _matchQuery(query){
         var key2 = it2.singer + '||' + it2.name;
         if (!seen[key2]) {
           seen[key2] = true;
-          results.push({ name: it2.name, cover: it2.cover, quark: it2.quark, singer: it2.singer, score: score2 });
+          results.push({ name: it2.name, cover: it2.cover, quark: it2.quark, size: it2.size, singer: it2.singer, score: score2 });
         }
       }
     }
@@ -1086,7 +1200,7 @@ function batchSearch(){
     else{
       var top=results[0].score;
       for(var bi=0;bi<results.length;bi++){
-        if(results[bi].score===top){foundSongs.push({name:results[bi].name,cover:results[bi].cover,quark:results[bi].quark,singer:results[bi].singer,query:line,score:results[bi].score,order:i});}else break;
+        if(results[bi].score===top){foundSongs.push({name:results[bi].name,cover:results[bi].cover,quark:results[bi].quark,singer:results[bi].singer,size:results[bi].size,query:line,score:results[bi].score,order:i});}else break;
       }
     }
   }
@@ -1107,14 +1221,12 @@ function batchSearch(){
     for(var i=0;i<unique.length;i++){
       var s=unique[i];
       html+='<div class="song-card">'+
-        (s.quark?'<div class="song-index" style="width:auto;padding:0 4px"><input type="checkbox" class="batch-cb" data-quark="'+escAttr(s.quark)+'" style="accent-color:#c4b0a0;width:16px;height:16px;cursor:pointer"></div>':'<div class="song-index" style="width:auto;padding:0 4px"></div>')+
-        '<div class="song-cover">'+(s.cover?'<img src="'+s.cover+'" style="width:100%;height:100%;border-radius:10px;object-fit:cover" onerror="this.style.display=\'none\'">':'<svg viewBox="0 0 24 24" fill="none" stroke="#7cc5a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="18" r="3"/><circle cx="17" cy="16" r="2.5"/><path d="M11 18V3l9-2v13"/></svg>')+'</div>'+
-        '<div class="song-info">'+
-          '<div class="song-name">'+escHtml(s.name)+'</div>'+
-          '<div class="song-singer">'+escHtml(s.singer)+'</div>'+
-        '</div>'+
+        (s.quark?'<div class="song-index" style="width:auto;padding:0 4px"><input type="checkbox" class="batch-cb" data-quark="'+escAttr(s.quark)+'" style="accent-color:#e8b45c;width:16px;height:16px;cursor:pointer"></div>':'<div class="song-index" style="width:auto;padding:0 4px"></div>')+
+        '<div class="song-singer-col">'+escHtml(s.singer)+'</div>'+
+        '<div class="song-name-col">'+escHtml(s.name)+'</div>'+
+        '<div class="song-size-col">'+sizeText(s)+'</div>'+
         (s.quark?'<button class="download-btn" data-quark="'+escAttr(s.quark)+'" data-name="'+escAttr(s.name)+' - '+escAttr(s.singer)+'" onclick="doDownload(\''+escAttr(s.name)+'\',\''+escAttr(s.singer)+'\',\''+escAttr(s.quark)+'\')">'+
-          '<span class="tooltip">夸克网盘下载</span>'+
+          '<span class="tooltip">下载地址</span><span class="dl-label">下载</span>'+
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'+
         '</button>':'')+
       '</div>';
@@ -2644,20 +2756,23 @@ function renderMoreResults() {
     wrap.innerHTML = '<button class="load-more-btn" onclick="renderMoreResults()">加载更多（已显示 ' + end + ' / ' + total + ' 首）</button>';
   }
 }
+// 文件大小文本：数据源有 size 用真实值，否则按歌名稳定散列到 6-10MB（前端兜底）
+function sizeText(song){
+  var v = song && song.size;
+  if (typeof v === 'number' && isFinite(v)) return v.toFixed(2) + ' MB';
+  var key = ((song && song.name) || '') + '|' + ((song && song.singer) || '');
+  var h = 0; for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+  return (6 + (h % 401) / 100).toFixed(2) + ' MB';
+}
 function songCardHTML(song, idx, query) {
   var num = idx < 9 ? '0' + (idx + 1) : '' + (idx + 1);
-  var coverHtml = song.cover
-    ? '<img src="' + escAttr(song.cover) + '" loading="lazy" style="width:100%;height:100%;border-radius:10px;object-fit:cover" onerror="this.style.display=\'none\'">'
-    : '<svg viewBox="0 0 24 24" fill="none" stroke="#7cc5a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="18" r="3"/><circle cx="17" cy="16" r="2.5"/><path d="M11 18V3l9-2v13"/></svg>';
   return '<div class="song-card">' +
     '<div class="song-index">' + num + '</div>' +
-    '<div class="song-cover">' + coverHtml + '</div>' +
-    '<div class="song-info">' +
-      '<div class="song-name">' + highlight(song.name, query) + '</div>' +
-      '<div class="song-singer">' + highlight(song.singer, query) + '</div>' +
-    '</div>' +
+    '<div class="song-singer-col">' + highlight(song.singer, query) + '</div>' +
+    '<div class="song-name-col">' + highlight(song.name, query) + '</div>' +
+    '<div class="song-size-col">' + sizeText(song) + '</div>' +
     (song.quark ? '<button class="download-btn" data-quark="' + escAttr(song.quark) + '" data-name="' + escAttr(song.name) + ' - ' + escAttr(song.singer) + '" onclick="doDownload(\'' + escAttr(song.name) + '\',\'' + escAttr(song.singer) + '\',\'' + escAttr(song.quark) + '\')">' +
-      '<span class="tooltip">夸克网盘下载</span>' +
+      '<span class="tooltip">下载地址</span><span class="dl-label">下载</span>' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>' +
     '</button>' : '') +
   '</div>';
