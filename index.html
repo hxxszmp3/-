@@ -724,48 +724,64 @@ body.theme-paper .similar-label{font-size:12px;color:#5da596;font-weight:600}
 body.theme-paper .similar-tag{font-size:12px;color:#41c7ac;background:rgba(65,199,172,.08);border:1px solid rgba(65,199,172,.18);padding:3px 12px;border-radius:14px;cursor:pointer;transition:all .2s}
 body.theme-paper .similar-tag:hover{background:#41c7ac;color:#fff}
 /*END_PATCH*/
-/* ===== 歌单图风格覆盖层：深蓝黑底 + 金色强调（保留四套主题切换，仅换强调色） ===== */
+/* ===== 高级主题系统：8 套简约深色，纯白字，CSS 变量驱动 ===== */
+/* 主题变量：body[data-t] 切换；旧 class 同时保留以兼容原有规则 */
 :root{
-  --cv-bg:#0f1218; --cv-bg2:#0b0e13; --cv-card:#191d26; --cv-card2:#151922;
-  --cv-accent:#e8b45c; --cv-accent-dk:#c9973c; --cv-text:#f2f4f8;
-  --cv-sub:#9aa4b5; --cv-line:#282e3a; --cv-chip:#2a3040; --cv-soft:rgba(232,180,92,.10);
+  --cv-bg:#0d0f14; --cv-bg2:#080a0e; --cv-card:#171a21; --cv-card2:#13161c;
+  --cv-accent:#e6c17a; --cv-accent-dk:#c9a45a; --cv-text:#ffffff;
+  --cv-sub:#9aa3b2; --cv-line:#262b35; --cv-chip:#2a3040; --cv-soft:rgba(230,193,122,.10);
+  --cv-on:#0d0f14;
 }
-body,body.dark,body.dark.theme-violet,body.theme-paper{
-  --cv-bg:#0f1218; --cv-bg2:#0b0e13; --cv-card:#191d26; --cv-card2:#151922;
-  --cv-accent:#e8b45c; --cv-accent-dk:#c9973c; --cv-text:#f2f4f8;
-  --cv-sub:#9aa4b5; --cv-line:#282e3a; --cv-chip:#2a3040; --cv-soft:rgba(232,180,92,.10);
+/* 1 曜石金(默认) */
+body[data-t="obsidian"]{--cv-bg:#0d0f14;--cv-bg2:#080a0e;--cv-card:#171a21;--cv-card2:#13161c;--cv-accent:#e6c17a;--cv-accent-dk:#c9a45a;--cv-sub:#9aa3b2;--cv-line:#262b35;--cv-soft:rgba(230,193,122,.10);--cv-on:#0d0f14}
+/* 2 午夜蓝 */
+body[data-t="midnight"]{--cv-bg:#0a1020;--cv-bg2:#060a16;--cv-card:#141c30;--cv-card2:#101829;--cv-accent:#7ea8ff;--cv-accent-dk:#5a86e0;--cv-sub:#93a2bd;--cv-line:#22304a;--cv-soft:rgba(126,168,255,.10);--cv-on:#0a1020}
+/* 3 墨玉绿 */
+body[data-t="jade"]{--cv-bg:#0a1412;--cv-bg2:#060e0c;--cv-card:#142320;--cv-card2:#101d1a;--cv-accent:#5fd6b0;--cv-accent-dk:#3bb795;--cv-sub:#8faeA6;--cv-line:#1f3731;--cv-soft:rgba(95,214,176,.10);--cv-on:#0a1412}
+/* 4 雾霾紫 */
+body[data-t="haze"]{--cv-bg:#100c1a;--cv-bg2:#0a0713;--cv-card:#1c1630;--cv-card2:#171228;--cv-accent:#b9a5ff;--cv-accent-dk:#9879ec;--cv-sub:#a39abb;--cv-line:#2c2542;--cv-soft:rgba(185,165,255,.10);--cv-on:#100c1a}
+/* 5 玫瑰金 */
+body[data-t="rose"]{--cv-bg:#150e11;--cv-bg2:#0e090b;--cv-card:#25191e;--cv-card2:#1f1519;--cv-accent:#e8a79b;--cv-accent-dk:#cc8577;--cv-sub:#b39a9a;--cv-line:#3a292e;--cv-soft:rgba(232,167,155,.10);--cv-on:#150e11}
+/* 6 石墨银 */
+body[data-t="graphite"]{--cv-bg:#101215;--cv-bg2:#0a0c0e;--cv-card:#1b1e23;--cv-card2:#171a1e;--cv-accent:#cfd6e0;--cv-accent-dk:#aab3bf;--cv-sub:#98a0ab;--cv-line:#2b3037;--cv-soft:rgba(207,214,224,.10);--cv-on:#101215}
+/* 7 深空青 */
+body[data-t="cyan"]{--cv-bg:#0a1116;--cv-bg2:#060b0f;--cv-card:#13212a;--cv-card2:#0f1c24;--cv-accent:#67d2e0;--cv-accent-dk:#41b3c2;--cv-sub:#8fa9b4;--cv-line:#1e333e;--cv-soft:rgba(103,210,224,.10);--cv-on:#0a1116}
+/* 8 象牙白(浅色高级) */
+body[data-t="ivory"]{--cv-bg:#f2f0ea;--cv-bg2:#e8e5dd;--cv-card:#ffffff;--cv-card2:#faf9f5;--cv-accent:#8a6d3b;--cv-accent-dk:#6f5529;--cv-text:#1c1c1c;--cv-sub:#6b6558;--cv-line:#ddd7c9;--cv-chip:#ebe6db;--cv-soft:rgba(138,109,59,.08);--cv-on:#ffffff}
+
+/* 全局底色：用 data-t 属性选择器压过老 class 的 !important */
+body,body.dark,body.theme-paper,body.dark.theme-violet,body[data-t]{
+  background:var(--cv-bg)!important;color:var(--cv-text)!important;
 }
-body.dark.theme-violet{--cv-bg:#120e1f;--cv-bg2:#0d0a18;--cv-card:#1e1930;--cv-card2:#191429;--cv-accent:#c4b5fd;--cv-accent-dk:#a78bfa;--cv-soft:rgba(196,181,253,.12)}
-body{background:var(--cv-bg)!important;color:var(--cv-text)!important}
-.top-header,body.dark .top-header{background:var(--cv-bg2)!important;border-bottom:1px solid var(--cv-line)!important}
+.top-header,body .top-header{background:var(--cv-bg2)!important;border-bottom-color:var(--cv-line)!important}
 .top-title{color:var(--cv-accent)!important}
-.main{background:transparent}
-.tab-bar,.top-header .tab-bar{background:var(--cv-bg2)!important;border-bottom:1px solid var(--cv-line)!important}
-.tab-btn,body.dark .tab-btn,body.theme-paper .tab-btn{color:var(--cv-sub)!important;background:var(--cv-card)!important;border-color:var(--cv-line)!important}
-.tab-btn.active,body.dark .tab-btn.active,body.theme-paper .tab-btn.active{color:var(--cv-accent)!important;background:var(--cv-soft)!important;border-color:var(--cv-accent)!important}
+.main{background:transparent!important}
+.tab-bar,body .tab-bar{background:var(--cv-bg2)!important;border-bottom-color:var(--cv-line)!important}
+.tab-btn,body .tab-btn{color:var(--cv-sub)!important;background:var(--cv-card)!important;border-color:var(--cv-line)!important}
+.tab-btn.active,body .tab-btn.active{color:var(--cv-accent)!important;background:var(--cv-soft)!important;border-color:var(--cv-accent)!important}
 .tab-btn:hover{color:var(--cv-accent)!important;border-color:var(--cv-accent)!important}
-.hot-tag,body.dark .hot-tag,body.theme-paper .hot-tag{color:var(--cv-accent)!important;background:var(--cv-soft)!important;border-color:rgba(232,180,92,.35)!important}
-.hot-tag:hover{background:var(--cv-accent)!important;color:#1a1408!important}
-.sh-item,body.dark .sh-item,body.dark.theme-violet .sh-item,body.theme-paper .sh-item{background:var(--cv-card)!important;color:var(--cv-text)!important;border-color:var(--cv-line)!important}
+.hot-tag,body .hot-tag{color:var(--cv-accent)!important;background:var(--cv-soft)!important;border-color:var(--cv-accent)!important}
+.hot-tag:hover,body .hot-tag:hover{background:var(--cv-accent)!important;color:var(--cv-on)!important}
+.sh-item,body .sh-item{background:var(--cv-card)!important;color:var(--cv-text)!important;border-color:var(--cv-line)!important}
 .sh-item:hover{background:var(--cv-soft)!important;border-color:var(--cv-accent)!important;color:var(--cv-accent)!important}
-.sh-label,body.dark .sh-label,body.theme-paper .sh-label{color:var(--cv-sub)!important}
-.sh-clear,body.dark .sh-clear,body.theme-paper .sh-clear{color:var(--cv-sub)!important}
-.sh-del,body.dark .sh-del{color:var(--cv-sub)!important}
+.sh-label,body .sh-label{color:var(--cv-sub)!important}
+.sh-clear,body .sh-clear{color:var(--cv-sub)!important}
+.sh-del,body .sh-del{color:var(--cv-sub)!important}
 .hot-label{color:var(--cv-text)!important}
-.singer-toolbar,body.dark .singer-toolbar,body.dark.theme-violet .singer-toolbar,body.theme-paper .singer-toolbar{background:var(--cv-bg)!important}
+.singer-toolbar,body .singer-toolbar{background:var(--cv-bg)!important}
 .singer-search-wrap{background:var(--cv-card)!important;border-radius:10px!important;padding:4px!important}
 .singer-az-side a{color:var(--cv-accent)!important}
 .singer-az-side a:hover{background:var(--cv-soft)!important;color:var(--cv-accent)!important}
 .singer-block-title{color:var(--cv-accent)!important}
-.singer-sub-title,body.dark .singer-sub-title{color:var(--cv-accent)!important}
-.singer-sub-title::after{background:linear-gradient(90deg,rgba(232,180,92,.4),transparent)!important}
-.page-btn,body.dark .page-btn,body.theme-paper .page-btn{background:var(--cv-card)!important;border-color:var(--cv-accent)!important;color:var(--cv-accent)!important}
-.page-btn:hover:not(:disabled){background:var(--cv-accent)!important;color:#1a1408!important}
+.singer-sub-title,body .singer-sub-title{color:var(--cv-accent)!important}
+.singer-sub-title::after{background:linear-gradient(90deg,var(--cv-accent),transparent)!important;opacity:.5}
+.page-btn,body .page-btn{background:var(--cv-card)!important;border-color:var(--cv-accent)!important;color:var(--cv-accent)!important}
+.page-btn:hover:not(:disabled){background:var(--cv-accent)!important;color:var(--cv-on)!important}
 .page-info{color:var(--cv-sub)!important}
 .singer-search-msg{color:var(--cv-accent)!important}
-.icon-btn,body.dark .icon-btn{background:var(--cv-card)!important;border-color:var(--cv-line)!important;color:var(--cv-accent)!important}
+.icon-btn,body .icon-btn{background:var(--cv-card)!important;border-color:var(--cv-line)!important;color:var(--cv-accent)!important}
 .quote-box{background:var(--cv-card)!important;border-color:var(--cv-line)!important}
-.quote-track span,body.dark .quote-track span{color:var(--cv-sub)!important}
+.quote-track span,body .quote-track span{color:var(--cv-sub)!important}
 .hero-title,.hero h1{color:var(--cv-text)!important}
 .hero p,.hint{color:var(--cv-sub)!important}
 .hint span{color:var(--cv-accent)!important}
@@ -775,68 +791,88 @@ body{background:var(--cv-bg)!important;color:var(--cv-text)!important}
 .search-box{background:var(--cv-card)!important;border:1px solid var(--cv-line)!important;border-radius:12px!important}
 .search-input,.batch-input,.singer-search-in{background:var(--cv-card)!important;color:var(--cv-text)!important;border-color:var(--cv-line)!important}
 .search-input::placeholder,.batch-input::placeholder{color:var(--cv-sub)!important}
-.search-btn,.batch-btn,.singer-search-btn{background:var(--cv-accent)!important;color:#1a1408!important;border:none!important}
-.search-btn:hover,.batch-btn:hover,.singer-search-btn:hover{background:var(--cv-accent-dk)!important;color:#1a1408!important}
+.search-btn,.batch-btn,.singer-search-btn{background:var(--cv-accent)!important;color:var(--cv-on)!important;border:none!important}
+.search-btn:hover,.batch-btn:hover,.singer-search-btn:hover{background:var(--cv-accent-dk)!important;color:var(--cv-on)!important}
 .results-count{color:var(--cv-sub)!important}
 .results-count strong{color:var(--cv-accent)!important}
 /* 歌曲卡片：序号 - 歌手 - 歌名 - 文件大小 - 下载按钮 */
 .song-list{gap:8px}
-.song-card{background:var(--cv-card)!important;border:1px solid var(--cv-line)!important;border-radius:12px!important;padding:12px 14px!important;gap:12px!important;display:flex!important;align-items:center!important}
+.song-card,body .song-card{background:var(--cv-card)!important;border:1px solid var(--cv-line)!important;border-radius:12px!important;padding:11px 13px!important;gap:10px!important;display:flex!important;align-items:center!important}
 .song-card:nth-child(2n){background:var(--cv-card2)!important}
-.song-card:hover{border-color:var(--cv-accent)!important;transform:translateX(3px);box-shadow:0 4px 18px rgba(232,180,92,.10)!important}
-.song-index{background:var(--cv-chip)!important;color:var(--cv-accent)!important;min-width:34px!important;height:34px!important;border-radius:9px!important;font-weight:700!important}
-.song-card:nth-child(1) .song-index,.song-card:nth-child(2) .song-index,.song-card:nth-child(3) .song-index{background:var(--cv-accent)!important;color:#1a1408!important}
-.song-singer-col{flex:0 0 96px;min-width:0;font-size:13px;color:var(--cv-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-card:hover{border-color:var(--cv-accent)!important;transform:translateX(3px);box-shadow:0 4px 18px var(--cv-soft)!important}
+.song-index,body .song-index{background:var(--cv-chip)!important;color:var(--cv-accent)!important;min-width:32px!important;height:32px!important;border-radius:9px!important;font-weight:700!important}
+.song-card:nth-child(1) .song-index,.song-card:nth-child(2) .song-index,.song-card:nth-child(3) .song-index{background:var(--cv-accent)!important;color:var(--cv-on)!important}
+.song-singer-col{flex:0 0 84px;min-width:0;font-size:13px;color:var(--cv-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .song-name-col{flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--cv-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .song-name-col a{color:var(--cv-text);text-decoration:none}
-.song-size-col{flex:0 0 76px;text-align:right;font-size:12px;color:var(--cv-accent);font-variant-numeric:tabular-nums;white-space:nowrap}
-.download-btn{width:auto!important;height:36px!important;min-width:74px!important;padding:0 12px!important;gap:5px;background:var(--cv-accent)!important;color:#1a1408!important;border:none!important;border-radius:9px!important;font-weight:700}
-.download-btn:hover{background:var(--cv-accent-dk)!important;color:#1a1408!important;transform:scale(1.05)}
+.song-size-col{flex:0 0 72px;text-align:right;font-size:12px;color:var(--cv-accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.download-btn{width:auto!important;height:36px!important;min-width:72px!important;padding:0 11px!important;gap:5px;background:var(--cv-accent)!important;color:var(--cv-on)!important;border:none!important;border-radius:9px!important;font-weight:700}
+.download-btn:hover{background:var(--cv-accent-dk)!important;color:var(--cv-on)!important;transform:scale(1.05)}
 .download-btn svg{width:15px!important;height:15px!important}
 .dl-label{font-size:13px;line-height:1}
-/* 面板容器 / 歌单 / 歌手行 / 批量 */
-.batch-section,.playlist-section,.glow-box{background:var(--cv-card)!important;border:1px solid var(--cv-line)!important}
-.batch-title,.playlist-title{color:var(--cv-accent)!important}
+/* 面板容器：彻底消除 paper 等主题的白底 */
+.batch-section,.playlist-section,.glow-box,body .batch-section,body .playlist-section,body .glow-box{background:var(--cv-card)!important;border:1px solid var(--cv-line)!important}
+.batch-title,.playlist-title,body .batch-title,body .playlist-title{color:var(--cv-accent)!important}
 .tutorial-link{color:var(--cv-sub)!important}
-.pl-card{background:var(--cv-card)!important;border:1px solid var(--cv-line)!important;border-radius:12px!important}
+.pl-card,body .pl-card{background:var(--cv-card)!important;border:1px solid var(--cv-line)!important;border-radius:12px!important}
 .pl-card:nth-child(2n){background:var(--cv-card2)!important}
 .pl-name{color:var(--cv-text)!important}
 .pl-time{color:var(--cv-sub)!important}
-.pl-btn{background:var(--cv-soft)!important;color:var(--cv-accent)!important;border:1px solid rgba(232,180,92,.35)!important;border-radius:8px!important}
-.pl-btn:hover{background:var(--cv-accent)!important;color:#1a1408!important}
-.footer-box,.footer-box p,.footer-box-title,.site-footer,.site-footer-copy,.site-footer-link{color:var(--cv-sub)!important}
+.pl-btn,body .pl-btn{background:var(--cv-soft)!important;color:var(--cv-accent)!important;border:1px solid var(--cv-accent)!important;border-radius:8px!important}
+.pl-btn:hover{background:var(--cv-accent)!important;color:var(--cv-on)!important}
+.pl-cover{background:var(--cv-soft)!important;border-radius:10px!important}
+.footer-box,.footer-box p,.footer-box-title,.site-footer,.site-footer-copy,.site-footer-link,body .footer-box{color:var(--cv-sub)!important}
 .footer-box{background:var(--cv-card)!important;border-color:var(--cv-line)!important}
 .site-footer{border-top-color:var(--cv-line)!important}
-.copy-all-btn{background:var(--cv-soft)!important;border-color:rgba(232,180,92,.35)!important;color:var(--cv-accent)!important}
-.copy-all-btn:hover{background:var(--cv-accent)!important;color:#1a1408!important}
-.update-bar{background:var(--cv-bg2)!important;color:var(--cv-sub)!important;border-color:var(--cv-line)!important}
+.copy-all-btn,body .copy-all-btn{background:var(--cv-soft)!important;border-color:var(--cv-accent)!important;color:var(--cv-accent)!important}
+.copy-all-btn:hover{background:var(--cv-accent)!important;color:var(--cv-on)!important}
+.update-bar,body .update-bar{background:var(--cv-bg2)!important;color:var(--cv-sub)!important;border-color:var(--cv-line)!important}
 .empty-state{color:var(--cv-sub)!important}
-.no-result-hint{color:var(--cv-sub)!important}
-.no-result-hint .feedback-link{color:var(--cv-accent)!important;border-bottom-color:rgba(232,180,92,.45)!important}
-.singer-search-msg,.singer-letter-title{color:var(--cv-sub)!important}
-.singer-letter-block{background:var(--cv-card)!important;border-color:var(--cv-line)!important}
+.no-result-hint,body .no-result-hint{color:var(--cv-sub)!important}
+.no-result-hint .feedback-link,body .no-result-hint .feedback-link{color:var(--cv-accent)!important;border-bottom-color:var(--cv-accent)!important}
+.load-more-btn,body .load-more-btn{background:var(--cv-card)!important;color:var(--cv-accent)!important;border:1px solid var(--cv-accent)!important}
+.load-more-btn:hover{background:var(--cv-accent)!important;color:var(--cv-on)!important}
+.toast,body .toast{background:var(--cv-card)!important;color:var(--cv-text)!important;border-color:var(--cv-line)!important}
+.singer-letter-block,body .singer-letter-block{background:var(--cv-card)!important;border-color:var(--cv-line)!important}
 .singer-name-item{color:var(--cv-text)!important}
-.singer-az-side{background:var(--cv-card)!important}
-.singer-az-side a{color:var(--cv-accent)!important}
-.singer-row{background:var(--cv-card)!important;border-color:var(--cv-line)!important;border-radius:12px!important}
+.singer-az-side,body .singer-az-side{background:transparent!important}
+.singer-row,body .singer-row{background:var(--cv-card)!important;border-color:var(--cv-line)!important;border-radius:12px!important}
 .singer-row:nth-child(2n){background:var(--cv-card2)!important}
 .singer-row-name{color:var(--cv-text)!important}
-.singer-row-btn{background:var(--cv-soft)!important;color:var(--cv-accent)!important;border-color:rgba(232,180,92,.35)!important}
-.singer-row-btn:hover{background:var(--cv-accent)!important;color:#1a1408!important}
+.singer-row-btn,body .singer-row-btn{background:var(--cv-soft)!important;color:var(--cv-accent)!important;border-color:var(--cv-accent)!important}
+.singer-row-btn:hover{background:var(--cv-accent)!important;color:var(--cv-on)!important}
 .singer-row-btn.disabled{opacity:.4}
-.suggest-dropdown{background:var(--cv-card)!important;border-color:var(--cv-line)!important}
-.suggest-item{color:var(--cv-text)!important;border-bottom-color:var(--cv-line)!important}
+.suggest-dropdown,body .suggest-dropdown{background:var(--cv-card)!important;border-color:var(--cv-line)!important}
+.suggest-item,body .suggest-item{color:var(--cv-text)!important;border-bottom-color:var(--cv-line)!important}
 .suggest-item:hover{background:var(--cv-soft)!important;color:var(--cv-text)!important}
 .suggest-item .match{color:var(--cv-accent)!important}
 .suggest-item .singer-prefix{color:var(--cv-sub)!important}
 .skeleton-card,.similar-bar{background:var(--cv-card)!important;border-color:var(--cv-line)!important}
 .similar-label{color:var(--cv-accent)!important}
-.similar-tag{color:var(--cv-accent)!important;border-color:rgba(232,180,92,.35)!important}
+.similar-tag,body .similar-tag{color:var(--cv-accent)!important;border-color:var(--cv-accent)!important}
+.disclaimer-modal,body .disclaimer-modal{background:var(--cv-card)!important;color:var(--cv-text)!important}
+.disclaimer-title,body .disclaimer-title,.disclaimer-key,body .disclaimer-key{color:var(--cv-text)!important}
+.disclaimer-lead,body .disclaimer-lead{color:var(--cv-sub)!important}
+.disclaimer-contact,body .disclaimer-contact{background:var(--cv-card2)!important;border-color:var(--cv-line)!important}
+/* 批量页统计文字在窄屏被挤成竖排：改为自动换行、不压缩 */
+.batch-results>div:first-child{display:block!important;line-height:1.6!important;font-size:13px!important;word-break:break-word!important}
+.batch-results .copy-all-btn{display:inline-block!important;margin:8px 0!important}
+
+/* ===== 手机端优化：歌名完整显示、列不溢出 ===== */
 @media (max-width:640px){
-  .song-singer-col{flex:0 0 70px;font-size:12px}
-  .song-size-col{flex:0 0 62px;font-size:11px}
-  .download-btn{min-width:0!important;padding:0 9px!important}
+  .main{padding-left:12px!important;padding-right:12px!important}
+  .song-card{padding:10px!important;gap:8px!important}
+  .song-index{min-width:28px!important;height:28px!important;font-size:12px!important}
+  .song-singer-col{flex:0 0 58px;font-size:11px}
+  .song-size-col{flex:0 0 0;width:0;overflow:hidden;padding:0;display:none}
+  .download-btn{min-width:0!important;width:34px!important;height:34px!important;padding:0!important;justify-content:center}
   .dl-label{display:none}
+  .song-name-col{font-size:14px;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35;word-break:break-all}
+}
+@media (max-width:420px){
+  .song-singer-col{flex:0 0 48px;font-size:10px}
+  .song-name-col{font-size:13px}
+  .tab-btn{padding:7px 4px!important;font-size:12px!important}
 }
 </style>
 <!-- 百度统计 -->
@@ -1211,7 +1247,7 @@ function batchSearch(){
     var key=foundSongs[i].singer+'||'+foundSongs[i].name;
     if(!seen[key]){seen[key]=true;unique.push(foundSongs[i]);}
   }
-  var html='<div style="margin-bottom:12px;font-size:13px;color:#999"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="flex:1">共 <b>'+lines.length+'</b> 条，匹配 <b style="color:#27ae60">'+unique.length+'</b> 首</span><button class="copy-all-btn" onclick="copySelectedLinks()">📥 批量下载（一次最多100首）</button>，<b style="color:#e74c3c">'+notFound.length+'</b> 条未找到</div><label id="selectAllWrap" style="cursor:pointer;font-size:13px;color:#d4b888;display:flex;align-items:center;gap:6px"><input type="checkbox" id="selectAllBatch" style="accent-color:#c4b0a0"> 全选 / 取消全选</label></div>';
+  var html='<div style="margin-bottom:12px;font-size:13px;color:#999"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:8px"><span style="flex:1;min-width:130px">共 <b>'+lines.length+'</b> 条，匹配 <b style="color:#27ae60">'+unique.length+'</b> 首</span><button class="copy-all-btn" onclick="copySelectedLinks()" style="white-space:nowrap">📥 批量下载（一次最多100首）</button><span style="white-space:nowrap">，<b style="color:#e74c3c">'+notFound.length+'</b> 条未找到</span></div><label id="selectAllWrap" style="cursor:pointer;font-size:13px;color:#d4b888;display:flex;align-items:center;gap:6px"><input type="checkbox" id="selectAllBatch" style="accent-color:#c4b0a0"> 全选 / 取消全选</label></div>';
   if(unique.length===0){
     // 一首都没匹配上 → 给出反馈入口
     html+='<div class="empty-state" style="padding:40px 20px"><div class="empty-icon">&#x1F50D;</div><p>没有匹配到任何歌曲</p>'+feedbackHint()+'</div>';
@@ -2793,21 +2829,34 @@ function highlight(text, q) {
 }
 
 var THEMES=[
-  {id:'',      icon:'🌙', label:'夜'},
-  {id:'dark',  icon:'🌗', label:'暗'},
-  {id:'violet',icon:'💜', label:'紫'},
-  {id:'paper', icon:'📄', label:'纸'}
+  {id:'obsidian', icon:'✦', label:'曜石', name:'曜石金'},
+  {id:'midnight', icon:'◈', label:'午夜', name:'午夜蓝'},
+  {id:'jade',     icon:'❖', label:'墨玉', name:'墨玉绿'},
+  {id:'haze',     icon:'✧', label:'雾紫', name:'雾霾紫'},
+  {id:'rose',     icon:'❀', label:'玫瑰', name:'玫瑰金'},
+  {id:'graphite', icon:'◇', label:'石墨', name:'石墨银'},
+  {id:'cyan',     icon:'◉', label:'深空', name:'深空青'},
+  {id:'ivory',    icon:'○', label:'象牙', name:'象牙白'}
 ];
+// 老主题 id 映射到新主题，兼容旧 localStorage
+var OLD_THEME_MAP={'':'obsidian','dark':'obsidian','violet':'haze','paper':'ivory','light':'obsidian'};
 function applyTheme(id){
-  document.body.classList.toggle('dark', id==='dark'||id==='violet');
-  document.body.classList.toggle('theme-violet', id==='violet');
-  document.body.classList.toggle('theme-paper', id==='paper');
-  var t=THEMES.find(function(x){return x.id===id;})||THEMES[0];
+  if(OLD_THEME_MAP[id]) id=OLD_THEME_MAP[id];
+  if(!THEMES.some(function(x){return x.id===id;})) id='obsidian';
+  document.body.setAttribute('data-t', id);
+  // 清除旧 class，避免老规则干扰
+  ['dark','theme-violet','theme-paper'].forEach(function(c){document.body.classList.remove(c);});
+  // 象牙白是浅色主题，给 body 加浅色标记（覆盖层已用 data-t 处理，这里备用）
+  var t=THEMES.find(function(x){return x.id===id;});
   var b=document.getElementById('darkToggle');
-  if(b)b.innerHTML='<span class="fb-icon">'+t.icon+'</span>'+t.label;
+  if(b){
+    b.innerHTML='<span class="fb-icon">'+t.icon+'</span>'+t.label;
+    b.title='切换网站风格（当前：'+t.name+'）';
+  }
 }
 function toggleTheme(){
   var cur=localStorage.getItem('siteTheme')||'';
+  if(OLD_THEME_MAP[cur]) cur=OLD_THEME_MAP[cur];
   var idx=THEMES.findIndex(function(x){return x.id===cur;});
   if(idx<0)idx=0;
   var next=THEMES[(idx+1)%THEMES.length];
@@ -2816,7 +2865,7 @@ function toggleTheme(){
 }
 function initDark(){
   var id=localStorage.getItem('siteTheme');
-  if(id===null){ id=localStorage.getItem('darkMode')==='1'?'dark':''; }
+  if(id===null){ id=localStorage.getItem('darkMode')==='1'?'obsidian':'obsidian'; }
   applyTheme(id);
 }
 function skeletonHTML(){
