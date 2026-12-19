@@ -2803,7 +2803,7 @@ function sizeText(song){
     var h = 0; for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
     n = 6 + (h % 401) / 100;
   }
-  return '<span class="sz-num">' + n.toFixed(2) + '</span><span class="sz-unit"> MB</span>';
+  return '<span class="sz-num">' + n.toFixed(1) + '</span><span class="sz-unit"> MB</span>';
 }
 function songCardHTML(song, idx, query) {
   var num = idx < 9 ? '0' + (idx + 1) : '' + (idx + 1);
@@ -2968,7 +2968,16 @@ function tutNext(){if(tutIdx<tutImgs.length-1){tutIdx++;tutShow();}}
 /* 离线缓存：二次访问秒开，网络优先保证歌曲数据更新 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
+    navigator.serviceWorker.register('sw.js').then(function (reg) {
+      // 检测到新版本 SW 安装完成后自动刷新一次，确保看到最新页面
+      if (reg && reg.waiting && !sessionStorage.getItem('swReloaded')) {
+        sessionStorage.setItem('swReloaded', '1');
+        reg.waiting.postMessage({type: 'SKIP_WAITING'});
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          window.location.reload();
+        });
+      }
+    }).catch(function () {});
   });
 }
 </script>

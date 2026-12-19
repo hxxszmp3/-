@@ -1,10 +1,14 @@
 /* MusicFind Service Worker — 静态资源缓存，网络优先保证数据更新 */
-var CACHE = 'musicfind-v1';
+var CACHE = 'musicfind-v2';
 var CORE = ['/', '/index.html', '/data.min.js', '/favicon.ico'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE).catch(function () {}); }));
   self.skipWaiting();
+});
+
+self.addEventListener('message', function (e) {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', function (e) {
