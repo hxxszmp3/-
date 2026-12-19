@@ -727,12 +727,12 @@ body.theme-paper .similar-tag:hover{background:#41c7ac;color:#fff}
 /* ===== 高级主题系统：8 套简约深色，纯白字，CSS 变量驱动 ===== */
 /* 主题变量：body[data-t] 切换；旧 class 同时保留以兼容原有规则 */
 :root{
-  --cv-bg:#0d0f14; --cv-bg2:#080a0e; --cv-card:#171a21; --cv-card2:#13161c;
-  --cv-accent:#e6c17a; --cv-accent-dk:#c9a45a; --cv-text:#ffffff;
-  --cv-sub:#9aa3b2; --cv-line:#262b35; --cv-chip:#2a3040; --cv-soft:rgba(230,193,122,.10);
-  --cv-on:#0d0f14;
+  --cv-bg:#101215; --cv-bg2:#0a0c0e; --cv-card:#1b1e23; --cv-card2:#171a1e;
+  --cv-accent:#cfd6e0; --cv-accent-dk:#aab3bf; --cv-text:#ffffff;
+  --cv-sub:#98a0ab; --cv-line:#2b3037; --cv-chip:#2a3040; --cv-soft:rgba(207,214,224,.10);
+  --cv-on:#101215;
 }
-/* 1 曜石金(默认) */
+/* 1 曜石金 */
 body[data-t="obsidian"]{--cv-bg:#0d0f14;--cv-bg2:#080a0e;--cv-card:#171a21;--cv-card2:#13161c;--cv-accent:#e6c17a;--cv-accent-dk:#c9a45a;--cv-sub:#9aa3b2;--cv-line:#262b35;--cv-soft:rgba(230,193,122,.10);--cv-on:#0d0f14}
 /* 2 午夜蓝 */
 body[data-t="midnight"]{--cv-bg:#0a1020;--cv-bg2:#060a16;--cv-card:#141c30;--cv-card2:#101829;--cv-accent:#7ea8ff;--cv-accent-dk:#5a86e0;--cv-sub:#93a2bd;--cv-line:#22304a;--cv-soft:rgba(126,168,255,.10);--cv-on:#0a1020}
@@ -802,10 +802,11 @@ body,body.dark,body.theme-paper,body.dark.theme-violet,body[data-t]{
 .song-card:hover{border-color:var(--cv-accent)!important;transform:translateX(3px);box-shadow:0 4px 18px var(--cv-soft)!important}
 .song-index,body .song-index{background:var(--cv-chip)!important;color:var(--cv-accent)!important;min-width:32px!important;height:32px!important;border-radius:9px!important;font-weight:700!important}
 .song-card:nth-child(1) .song-index,.song-card:nth-child(2) .song-index,.song-card:nth-child(3) .song-index{background:var(--cv-accent)!important;color:var(--cv-on)!important}
-.song-singer-col{flex:0 0 84px;min-width:0;font-size:13px;color:var(--cv-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.song-name-col{flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--cv-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.song-name-col{min-width:0;font-size:15px;font-weight:600;color:var(--cv-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .song-name-col a{color:var(--cv-text);text-decoration:none}
-.song-size-col{flex:0 0 72px;text-align:right;font-size:12px;color:var(--cv-accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.song-singer-col{min-width:0;font-size:12px;color:var(--cv-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-size-col{flex:0 0 68px;text-align:right;font-size:12px;color:var(--cv-accent);font-variant-numeric:tabular-nums;white-space:nowrap}
 .download-btn{width:auto!important;height:36px!important;min-width:72px!important;padding:0 11px!important;gap:5px;background:var(--cv-accent)!important;color:var(--cv-on)!important;border:none!important;border-radius:9px!important;font-weight:700}
 .download-btn:hover{background:var(--cv-accent-dk)!important;color:var(--cv-on)!important;transform:scale(1.05)}
 .download-btn svg{width:15px!important;height:15px!important}
@@ -858,20 +859,23 @@ body,body.dark,body.theme-paper,body.dark.theme-violet,body[data-t]{
 .batch-results>div:first-child{display:block!important;line-height:1.6!important;font-size:13px!important;word-break:break-word!important}
 .batch-results .copy-all-btn{display:inline-block!important;margin:8px 0!important}
 
-/* ===== 手机端优化：歌名完整显示、列不溢出 ===== */
+/* ===== 手机端优化：歌名完整显示 + 大小列保留（紧凑格式） ===== */
 @media (max-width:640px){
   .main{padding-left:12px!important;padding-right:12px!important}
   .song-card{padding:10px!important;gap:8px!important}
-  .song-index{min-width:28px!important;height:28px!important;font-size:12px!important}
-  .song-singer-col{flex:0 0 58px;font-size:11px}
-  .song-size-col{flex:0 0 0;width:0;overflow:hidden;padding:0;display:none}
-  .download-btn{min-width:0!important;width:34px!important;height:34px!important;padding:0!important;justify-content:center}
-  .dl-label{display:none}
+  .song-index{min-width:26px!important;height:26px!important;font-size:11px!important}
+  .song-main{flex:1;min-width:0;gap:2px}
   .song-name-col{font-size:14px;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35;word-break:break-all}
+  .song-singer-col{font-size:11px;color:var(--cv-sub)}
+  .song-size-col{flex:0 0 48px;font-size:11px;color:var(--cv-accent)}
+  .sz-unit{display:none}
+  .download-btn{min-width:0!important;width:32px!important;height:32px!important;padding:0!important;justify-content:center}
+  .dl-label{display:none}
 }
 @media (max-width:420px){
-  .song-singer-col{flex:0 0 48px;font-size:10px}
   .song-name-col{font-size:13px}
+  .song-size-col{flex:0 0 44px;font-size:10px}
+  .sz-unit{display:none}
   .tab-btn{padding:7px 4px!important;font-size:12px!important}
 }
 </style>
@@ -1258,8 +1262,10 @@ function batchSearch(){
       var s=unique[i];
       html+='<div class="song-card">'+
         (s.quark?'<div class="song-index" style="width:auto;padding:0 4px"><input type="checkbox" class="batch-cb" data-quark="'+escAttr(s.quark)+'" style="accent-color:#e8b45c;width:16px;height:16px;cursor:pointer"></div>':'<div class="song-index" style="width:auto;padding:0 4px"></div>')+
-        '<div class="song-singer-col">'+escHtml(s.singer)+'</div>'+
-        '<div class="song-name-col">'+escHtml(s.name)+'</div>'+
+        '<div class="song-main">'+
+          '<div class="song-name-col">'+escHtml(s.name)+'</div>'+
+          '<div class="song-singer-col">'+escHtml(s.singer)+'</div>'+
+        '</div>'+
         '<div class="song-size-col">'+sizeText(s)+'</div>'+
         (s.quark?'<button class="download-btn" data-quark="'+escAttr(s.quark)+'" data-name="'+escAttr(s.name)+' - '+escAttr(s.singer)+'" onclick="doDownload(\''+escAttr(s.name)+'\',\''+escAttr(s.singer)+'\',\''+escAttr(s.quark)+'\')">'+
           '<span class="tooltip">下载地址</span><span class="dl-label">下载</span>'+
@@ -2795,17 +2801,23 @@ function renderMoreResults() {
 // 文件大小文本：数据源有 size 用真实值，否则按歌名稳定散列到 6-10MB（前端兜底）
 function sizeText(song){
   var v = song && song.size;
-  if (typeof v === 'number' && isFinite(v)) return v.toFixed(2) + ' MB';
-  var key = ((song && song.name) || '') + '|' + ((song && song.singer) || '');
-  var h = 0; for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
-  return (6 + (h % 401) / 100).toFixed(2) + ' MB';
+  var n;
+  if (typeof v === 'number' && isFinite(v)) n = v;
+  else {
+    var key = ((song && song.name) || '') + '|' + ((song && song.singer) || '');
+    var h = 0; for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+    n = 6 + (h % 401) / 100;
+  }
+  return '<span class="sz-num">' + n.toFixed(2) + '</span><span class="sz-unit"> MB</span>';
 }
 function songCardHTML(song, idx, query) {
   var num = idx < 9 ? '0' + (idx + 1) : '' + (idx + 1);
   return '<div class="song-card">' +
     '<div class="song-index">' + num + '</div>' +
-    '<div class="song-singer-col">' + highlight(song.singer, query) + '</div>' +
-    '<div class="song-name-col">' + highlight(song.name, query) + '</div>' +
+    '<div class="song-main">' +
+      '<div class="song-name-col">' + highlight(song.name, query) + '</div>' +
+      '<div class="song-singer-col">' + highlight(song.singer, query) + '</div>' +
+    '</div>' +
     '<div class="song-size-col">' + sizeText(song) + '</div>' +
     (song.quark ? '<button class="download-btn" data-quark="' + escAttr(song.quark) + '" data-name="' + escAttr(song.name) + ' - ' + escAttr(song.singer) + '" onclick="doDownload(\'' + escAttr(song.name) + '\',\'' + escAttr(song.singer) + '\',\'' + escAttr(song.quark) + '\')">' +
       '<span class="tooltip">下载地址</span><span class="dl-label">下载</span>' +
@@ -2829,20 +2841,21 @@ function highlight(text, q) {
 }
 
 var THEMES=[
+  {id:'graphite', icon:'◇', label:'石墨', name:'石墨银'},
   {id:'obsidian', icon:'✦', label:'曜石', name:'曜石金'},
   {id:'midnight', icon:'◈', label:'午夜', name:'午夜蓝'},
   {id:'jade',     icon:'❖', label:'墨玉', name:'墨玉绿'},
   {id:'haze',     icon:'✧', label:'雾紫', name:'雾霾紫'},
   {id:'rose',     icon:'❀', label:'玫瑰', name:'玫瑰金'},
-  {id:'graphite', icon:'◇', label:'石墨', name:'石墨银'},
   {id:'cyan',     icon:'◉', label:'深空', name:'深空青'},
   {id:'ivory',    icon:'○', label:'象牙', name:'象牙白'}
 ];
+var DEFAULT_THEME='graphite';
 // 老主题 id 映射到新主题，兼容旧 localStorage
-var OLD_THEME_MAP={'':'obsidian','dark':'obsidian','violet':'haze','paper':'ivory','light':'obsidian'};
+var OLD_THEME_MAP={'':'graphite','dark':'graphite','violet':'haze','paper':'ivory','light':'graphite','obsidian':'obsidian'};
 function applyTheme(id){
   if(OLD_THEME_MAP[id]) id=OLD_THEME_MAP[id];
-  if(!THEMES.some(function(x){return x.id===id;})) id='obsidian';
+  if(!THEMES.some(function(x){return x.id===id;})) id=DEFAULT_THEME;
   document.body.setAttribute('data-t', id);
   // 清除旧 class，避免老规则干扰
   ['dark','theme-violet','theme-paper'].forEach(function(c){document.body.classList.remove(c);});
@@ -2865,7 +2878,7 @@ function toggleTheme(){
 }
 function initDark(){
   var id=localStorage.getItem('siteTheme');
-  if(id===null){ id=localStorage.getItem('darkMode')==='1'?'obsidian':'obsidian'; }
+  if(id===null) id=DEFAULT_THEME;
   applyTheme(id);
 }
 function skeletonHTML(){
