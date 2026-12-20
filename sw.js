@@ -1,5 +1,5 @@
 /* MusicFind Service Worker — 静态资源缓存，网络优先保证数据更新 */
-var CACHE = 'musicfind-v3';
+var CACHE = 'musicfind-v4';
 var CORE = ['/', '/index.html', '/data.min.js', '/favicon.ico'];
 
 self.addEventListener('install', function (e) {
