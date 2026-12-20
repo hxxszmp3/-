@@ -1104,7 +1104,7 @@ body[data-t="mint"] .site-footer .site-footer-link:hover{color:var(--cv-accent-d
   <!-- Tab 3: 歌单大厅 -->
   <div class="tab-panel" id="tab-playlist" style="display:none">
     <div class="glow-box playlist-section">
-      <div class="playlist-title">📀 精选歌单（共<span id="plCount">0</span>个）</div>
+      <div class="playlist-title">📀 精选歌单 / 音乐合集（共<span id="plCount">0</span>个）</div>
       <div class="search-box" style="margin-bottom:16px"><input type="text" class="search-input" id="plSearch" placeholder="搜索歌单..." style="color:#5c5650" oninput="filterPlaylists()"></div>
       <div id="playlistContainer"></div>
     </div>
@@ -1448,6 +1448,10 @@ function batchSearch(){
   var sal=document.getElementById('selectAllWrap');
   if(sal){sal.onclick=function(e){var cb=document.getElementById('selectAllBatch');var cbs=document.querySelectorAll('.batch-cb');setTimeout(function(){for(var i=0;i<cbs.length;i++)cbs[i].checked=cb.checked;},0);};}
 }
+function plMeta(it,label){
+  if(it.hot||it.date) return '🔥 '+(it.hot||0)+' 热度'+(it.date?' · '+escHtml(it.date):'');
+  return label;
+}
 function renderPlaylists(){
   var pls=songDB['歌单'];
   if(!pls||pls.length===0) return;
@@ -1461,7 +1465,7 @@ function renderPlaylists(){
         '<div class="pl-cover">📀</div>'+
         '<div class="pl-info">'+
           '<div class="pl-name" onclick="togglePlName(this)">'+escHtml(items[i].name)+'</div>'+
-          '<div class="pl-time">歌单 #'+(items.length-i)+'</div>'+
+          '<div class="pl-time">'+plMeta(items[i],'歌单 #'+(items.length-i))+'</div>'+
           '<div class="pl-btns">'+
             '<a class="pl-btn" href="'+items[i].quark.replace(/&/g,'&amp;')+'" target="_blank"><img class="btn-ico" src="img/quark.png" alt="" aria-hidden="true">下载合集</a>'+
           '</div>'+
@@ -1487,7 +1491,7 @@ function filterPlaylists(){
       '<div class="pl-cover">📀</div>'+
       '<div class="pl-info">'+
         '<div class="pl-name" onclick="togglePlName(this)">'+escHtml(filtered[i].name)+'</div>'+
-        '<div class="pl-time">歌单 #'+(items.indexOf(filtered[i])+1)+'</div>'+
+        '<div class="pl-time">'+plMeta(filtered[i],'歌单 #'+(items.indexOf(filtered[i])+1))+'</div>'+
         '<div class="pl-btns">'+
           '<a class="pl-btn" href="'+filtered[i].quark.replace(/&/g,'&amp;')+'" target="_blank"><img class="btn-ico" src="img/quark.png" alt="" aria-hidden="true">下载合集</a>'+
         '</div>'+
