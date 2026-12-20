@@ -1,9 +1,13 @@
-/* MusicFind Service Worker — 静态资源缓存，网络优先保证数据更新 */
-var CACHE = 'musicfind-v10';
-var CORE = ['/', '/index.html', '/data.min.js', '/favicon.ico'];
+/* MusicFind Service Worker — 静态资源缓存：缓存优先 + 后台更新，二次访问秒开 */
+var CACHE = 'musicfind-v11';
+var CORE = ['/', '/index.html', '/core.min.js', '/favicon.ico', '/img/quark.png', '/img/baidu.png', '/img/favicon.svg'];
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE).catch(function () {}); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return Promise.all(CORE.map(function (u) {
+      return fetch(new Request(u, { cache: 'reload' })).then(function (res) { if (res && res.ok) return c.put(u, res); }).catch(function () {});
+    }));
+  }));
   self.skipWaiting();
 });
 
@@ -14,24 +18,30 @@ self.addEventListener('message', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.map(function (k) { return k === CACHE ? null : caches.delete(k); }));
-  }));
-  self.clients.claim();
+  }).then(function () { return self.clients.claim(); }));
 });
 
 self.addEventListener('fetch', function (e) {
-  var url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  // 网络优先：拿到新数据就更新缓存；断网/超时用缓存兜底
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  if (url.origin !== location.origin) return; // 外链头像/统计不拦截
   e.respondWith(
-    fetch(e.request).then(function (res) {
-      if (res && res.ok) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
-      }
-      return res;
-    }).catch(function () {
-      return caches.match(e.request).then(function (cached) {
-        return cached || caches.match('/index.html');
+    caches.open(CACHE).then(function (cache) {
+      return cache.match(req, { ignoreSearch: true }).then(function (cached) {
+        // 后台向网络拉最新版本并写回缓存（失败静默忽略，继续用缓存）
+        var network = fetch(req).then(function (res) {
+          if (res && res.ok && res.type === 'basic') cache.put(req, res.clone());
+          return res;
+        });
+        if (cached) {
+          e.waitUntil(network.catch(function () {}));
+          return cached; // 命中缓存立即返回，二次访问秒开
+        }
+        return network.catch(function () {
+          if (req.mode === 'navigate') return cache.match('/index.html').then(function (r) { return r || Response.error(); });
+          return Response.error();
+        });
       });
     })
   );

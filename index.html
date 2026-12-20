@@ -1199,7 +1199,7 @@ body.theme-paper .disclaimer-note{color:#9c9080}
   </div>
 </div>
 
-<script src="data.min.js"></script>
+<script src="core.min.js"></script>
 <script>
 /* 防iframe嵌套(meta中frame-ancestors不生效,用JS兜底) */
 try{if(window.top!==window.self){window.top.location=window.location;}}catch(e){}
@@ -1238,34 +1238,86 @@ var _songFlat = [];
 var _singerCleanCache = {};
 var _renderShown = 0;
 var _renderCache = null;
-(function buildSongIndex(){
-  var keys = Object.keys(songDB);
-  for (var i=0;i<keys.length;i++){
-    var singer = keys[i];
-    var cs = cleanStr(singer);
-    _singerCleanCache[singer] = cs;
-    var songs = songDB[singer];
-    for (var j=0;j<songs.length;j++){
-      _songFlat.push({name:songs[j].name,cover:songs[j].cover,quark:songs[j].quark,size:songs[j].size,singer:singer,cname:cleanStr(songs[j].name),csinger:cs});
-    }
-  }
-})();
-// 合唱索引: 规范化的独唱歌手名 → 含该歌手的合唱键列表(搜歌手时合唱曲一并带出)
+var _songsIndexed = false;
 var _collabKeysBySinger = {};
-(function buildCollabIndex(){
-  var keys = Object.keys(songDB);
-  for (var i=0;i<keys.length;i++){
-    var k = keys[i];
-    if (k.indexOf('&') === -1) continue;
-    var parts = k.split('&');
-    for (var j=0;j<parts.length;j++){
-      var cp = _singerCleanCache[parts[j]] || cleanStr(parts[j]);
-      if (!cp) continue;
-      if (_collabKeysBySinger[cp] && _collabKeysBySinger[cp].indexOf(k) === -1) _collabKeysBySinger[cp].push(k);
-      else if (!_collabKeysBySinger[cp]) _collabKeysBySinger[cp] = [k];
+// 歌曲数据(data.min.js)按需加载：首屏只同步加载轻量的 core.min.js（歌单 + 歌手热度）
+var _songsLoadState = 0; // 0 未加载 1 加载中 2 已加载 3 上次失败(可重试)
+var _songsReadyCbs = [];
+function _songsFlush(err){
+  var cbs = _songsReadyCbs; _songsReadyCbs = [];
+  for (var i=0;i<cbs.length;i++){ try{ cbs[i](err||null); }catch(e){} }
+}
+function loadSongsData(cb){
+  if (window.__songsReady){ _songsLoadState = 2; initSongIndexes(); if (cb) cb(null); return; }
+  if (cb) _songsReadyCbs.push(cb);
+  if (_songsLoadState === 1) return;
+  if (_songsLoadState === 3) _songsLoadState = 0; // 允许重试
+  _songsLoadState = 1;
+  var s = document.createElement('script');
+  s.src = 'data.min.js';
+  s.async = true;
+  s.onload = function(){
+    if (window.__songsReady){
+      _songsLoadState = 2;
+      initSongIndexes();
+      _songsFlush(null);
+    } else {
+      _songsLoadState = 0;
+      if (s.parentNode) s.parentNode.removeChild(s);
+      _songsFlush('歌曲库数据异常，请重试');
     }
-  }
-})();
+  };
+  s.onerror = function(){
+    _songsLoadState = 0;
+    if (s.parentNode) s.parentNode.removeChild(s);
+    _songsFlush('歌曲库加载失败，请检查网络后重试');
+  };
+  document.head.appendChild(s);
+}
+function initSongIndexes(){
+  if (_songsIndexed || !window.__songsReady) return;
+  _songsIndexed = true;
+  (function buildSongIndex(){
+    var keys = Object.keys(songDB);
+    for (var i=0;i<keys.length;i++){
+      var singer = keys[i];
+      if (singer === '歌单') continue;
+      var cs = cleanStr(singer);
+      _singerCleanCache[singer] = cs;
+      var songs = songDB[singer];
+      for (var j=0;j<songs.length;j++){
+        _songFlat.push({name:songs[j].name,cover:songs[j].cover,quark:songs[j].quark,size:songs[j].size,singer:singer,cname:cleanStr(songs[j].name),csinger:cs});
+      }
+    }
+  })();
+  // 合唱索引: 规范化的独唱歌手名 → 含该歌手的合唱键列表(搜歌手时合唱曲一并带出)
+  (function buildCollabIndex(){
+    var keys = Object.keys(songDB);
+    for (var i=0;i<keys.length;i++){
+      var k = keys[i];
+      if (k.indexOf('&') === -1) continue;
+      var parts = k.split('&');
+      for (var j=0;j<parts.length;j++){
+        var cp = _singerCleanCache[parts[j]] || cleanStr(parts[j]);
+        if (!cp) continue;
+        if (_collabKeysBySinger[cp] && _collabKeysBySinger[cp].indexOf(k) === -1) _collabKeysBySinger[cp].push(k);
+        else if (!_collabKeysBySinger[cp]) _collabKeysBySinger[cp] = [k];
+      }
+    }
+  })();
+}
+if (window.__songsReady) initSongIndexes();
+// 首屏 load 完成后空闲预取歌曲库：等 SW 接管后再加载，确保首次访问也能被缓存；用户点搜索时通常已就绪
+function schedulePrefetch(){
+  var started=false;
+  function go(){ if(started)return; started=true; loadSongsData(); }
+  try{
+    if(navigator.serviceWorker && navigator.serviceWorker.ready){
+      navigator.serviceWorker.ready.then(function(){ setTimeout(go, 300); });
+    }
+  }catch(e){}
+  setTimeout(go, 5000); // 不支持 SW / 未启用时的兜底
+}
 
 // ===== 通用搜索匹配(单曲搜索 + 批量下载共用同一套规则) =====
 function _matchQuery(query){
@@ -1388,6 +1440,15 @@ function _matchQuery(query){
 function batchSearch(){
   var raw=document.getElementById('batchInput').value.trim();
   if(!raw){showToast('请输入歌名');return;}
+  if(!window.__songsReady){
+    var waitBox=document.getElementById('batchResults');
+    waitBox.innerHTML=songsLoadingHTML();
+    loadSongsData(function(err){
+      if(err){waitBox.innerHTML=songsErrorHTML(err);return;}
+      batchSearch();
+    });
+    return;
+  }
   var lines=raw.split('\n').filter(function(n){return n.trim().length>0});
   var container=document.getElementById('batchResults');
   if(lines.length===0){container.innerHTML='';return;}
@@ -3177,6 +3238,8 @@ function switchTab(tab){localStorage.setItem('activeTab',tab);window.scrollTo(0,
   document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});
   document.querySelectorAll('.tab-panel').forEach(function(p){p.style.display='none'});
   document.getElementById('tab-'+tab).style.display='block';if(tab==='singer'){renderSingerCollection();}
+  if(tab==='playlist'){renderPlaylists();}
+  if(tab==='single'||tab==='batch'){loadSongsData();}
   var az=document.getElementById('singerAzWrap');var at=document.getElementById('singerAzToggle');if(az)az.style.display=tab==='singer'?'flex':'none';
   if(at)at.style.display=tab==='singer'?'flex':'none';
   if(tab!=='singer'){document.getElementById('singerGrid').innerHTML='';}
@@ -3195,6 +3258,14 @@ function doSearch() {
   var query = document.getElementById('searchInput').value.trim();
   if (!query) { showToast('请输入歌手名或歌曲名'); return; }
   var container = document.getElementById('resultsContainer');
+  if (!window.__songsReady) {
+    container.innerHTML = songsLoadingHTML();
+    loadSongsData(function (err) {
+      if (err) { container.innerHTML = songsErrorHTML(err); return; }
+      doSearch();
+    });
+    return;
+  }
   container.innerHTML = skeletonHTML();
   setTimeout(function() {
     var results = _matchQuery(query);
@@ -3415,6 +3486,17 @@ function skeletonHTML(){
   }
   return h;
 }
+function songsLoadingHTML(){
+  return '<div style="text-align:center;color:#7a8a98;font-size:13px;padding:10px 0 4px">歌曲库加载中，请稍候…</div>' + skeletonHTML();
+}
+function songsErrorHTML(err){
+  return '<div class="empty-state" style="padding:40px 20px"><div class="empty-icon">&#x26A0;&#xFE0F;</div><p>' + escHtml(String(err || '歌曲库加载失败')) + '</p>' +
+    '<button class="search-btn" style="margin-top:12px" onclick="retrySongsLoad()">重新加载</button></div>';
+}
+function retrySongsLoad(){
+  var st = localStorage.getItem('activeTab') || 'singer';
+  if (st === 'batch') batchSearch(); else doSearch();
+}
 
 function doDownload(name, singer, link) {
   window.open(link, '_blank');
@@ -3458,14 +3540,17 @@ function escAttr(s) {
 })();
 
 window.addEventListener('DOMContentLoaded',function(){window.addEventListener('scroll',function(){var b=document.getElementById('backTop');if(b)b.style.display=window.scrollY>400?'flex':'none';});
-renderPlaylists();
   var st=localStorage.getItem('activeTab')||'singer';
+  if(st==='playlist')renderPlaylists();
   if(st==='singer')renderSingerCollection();
+  if(st==='single'||st==='batch')loadSongsData();
   document.getElementById('tab-'+st).style.display='block';
   try{document.getElementById('searchLoading').style.display='none';document.getElementById('searchBoxWrap').style.display='flex';}catch(e){}
   renderHotTags();
   renderHistory();
   initDark();
+  if(document.readyState==='complete'){ setTimeout(schedulePrefetch, 600); }
+  else { window.addEventListener('load', function(){ setTimeout(schedulePrefetch, 600); }); }
   var now=new Date();
   var td=now.getFullYear()+'-'+(now.getMonth()+1).toString().padStart(2,'0')+'-'+now.getDate().toString().padStart(2,'0');
   
