@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4fbf7">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://pan.quark.cn; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; base-uri 'self'; form-action 'self';">
 <!-- 注: frame-ancestors/X-Frame-Options 写在 meta 中浏览器不生效，改用下方 JS 防嵌套(GitHub Pages 无法设置响应头) -->
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -907,22 +908,155 @@ body,body.dark,body.theme-paper,body.dark.theme-violet,body[data-t]{
   .pwd-card{padding:22px 18px 18px;border-radius:18px}
   .pwd-code{font-size:28px;height:56px}
 }
+/* ===== 默认主题：薄荷小清新（简约通透 + 音乐元素） ===== */
+body[data-t="mint"]{
+  --cv-bg:#f4fbf7; --cv-bg2:#ecf7f2; --cv-card:#ffffff; --cv-card2:#f8fdfa;
+  --cv-accent:#3fae93; --cv-accent-dk:#2c9179;
+  --cv-text:#213a33; --cv-sub:#6e9086;
+  --cv-line:#d8ece4; --cv-chip:#e3f4ed; --cv-soft:rgba(63,174,147,.10); --cv-on:#ffffff;
+  background:
+    radial-gradient(900px 460px at 6% -8%, #d9f4e8 0%, rgba(217,244,232,0) 62%),
+    radial-gradient(760px 420px at 102% 2%, #fdeee2 0%, rgba(253,238,226,0) 62%),
+    radial-gradient(720px 520px at 50% 112%, #e1f2fb 0%, rgba(225,242,251,0) 64%),
+    #f4fbf7 !important;
+  background-attachment:fixed !important;
+  color:var(--cv-text)!important;
+}
+/* 右上角淡淡的五线谱装饰 */
+body[data-t="mint"]::before{
+  content:""; position:fixed; right:-80px; top:92px; width:400px; height:160px;
+  background:repeating-linear-gradient(to bottom, transparent 0 15px, rgba(63,174,147,.10) 15px 16.4px);
+  transform:rotate(-9deg); pointer-events:none; z-index:0;
+  -webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent 100%);
+  mask-image:radial-gradient(closest-side,#000 25%,transparent 100%);
+}
+body[data-t="mint"] .main,body[data-t="mint"] .site-footer{position:relative;z-index:1}
+
+/* 飘落音符层：只在薄荷主题显示 */
+.music-notes{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:2;display:none}
+body[data-t="mint"] .music-notes{display:block}
+.music-note{position:absolute;top:-34px;font-family:"Segoe UI Symbol","Apple Symbols","Noto Music",serif;font-weight:400;line-height:1;color:#3fae93;opacity:0;will-change:transform,opacity;animation-name:noteDrift;animation-timing-function:linear;animation-fill-mode:forwards;text-shadow:0 2px 6px rgba(63,174,147,.12);-webkit-user-select:none;user-select:none}
+.music-note.alt{color:#efac8d}
+.music-note.alt2{color:#7db7da}
+@keyframes noteDrift{
+  0%{transform:translate3d(0,-8vh,0) rotate(-14deg) scale(.9);opacity:0}
+  10%{opacity:.32}
+  35%{transform:translate3d(22px,32vh,0) rotate(9deg) scale(1);opacity:.26}
+  65%{transform:translate3d(-14px,66vh,0) rotate(-6deg) scale(1);opacity:.2}
+  90%{opacity:.1}
+  100%{transform:translate3d(16px,114vh,0) rotate(10deg) scale(.94);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.music-note{display:none}}
+body[data-t="mint"] .main,body[data-t="mint"] .site-footer{position:relative;z-index:1}
+
+/* 顶部品牌：音符小徽章（各主题通用） */
+.top-title{display:flex;align-items:center;gap:10px}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:linear-gradient(135deg,var(--cv-accent),var(--cv-accent-dk));color:var(--cv-on);font-size:18px;font-weight:700;line-height:1;letter-spacing:0;padding-bottom:1px;box-shadow:0 6px 14px var(--cv-soft);transform:rotate(-5deg);font-family:"Segoe UI Symbol","Apple Symbols",serif}
+/* 主题切换按钮：自适应宽度，避免文字挤压 */
+#darkToggle{width:auto!important;min-width:32px;height:32px!important;padding:0 12px!important;border-radius:999px!important;gap:5px;font-size:12px!important;font-weight:600;white-space:nowrap}
+#darkToggle .fb-icon{width:18px;height:18px;font-size:11px;border:none;background:var(--cv-soft);color:var(--cv-accent)}
+
+body[data-t="mint"] .top-header{
+  background:rgba(255,255,255,.78)!important;
+  border-bottom:1px solid rgba(63,174,147,.12)!important;
+  box-shadow:0 8px 28px rgba(63,174,147,.07);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+}
+body[data-t="mint"] .top-title{color:#213a33!important;letter-spacing:.5px;font-weight:700}
+body[data-t="mint"] .quote-box{background:rgba(255,255,255,.72);border:1px solid var(--cv-line);border-radius:999px;padding:6px 12px}
+body[data-t="mint"] .quote-track span{color:var(--cv-sub)!important}
+body[data-t="mint"] .icon-btn,body[data-t="mint"] .fb-inline{background:rgba(255,255,255,.82)!important;border:1px solid var(--cv-line)!important;color:var(--cv-accent-dk)!important;border-radius:999px!important;box-shadow:0 3px 10px rgba(63,174,147,.08)}
+body[data-t="mint"] .icon-btn:hover{background:var(--cv-accent)!important;color:#fff!important;border-color:var(--cv-accent)!important}
+body[data-t="mint"] #darkToggle .fb-icon{background:var(--cv-chip);color:var(--cv-accent-dk);border:1px solid rgba(63,174,147,.18)}
+
+/* 标签导航：小清新胶囊 */
+body[data-t="mint"] .top-header .tab-bar{gap:8px;background:transparent!important;border-bottom:none!important}
+body[data-t="mint"] .tab-btn{background:rgba(255,255,255,.74)!important;border:1px solid var(--cv-line)!important;border-radius:999px!important;color:var(--cv-sub)!important;padding:8px 14px!important;font-size:13px!important;font-weight:600!important;box-shadow:0 2px 6px rgba(63,174,147,.05)}
+body[data-t="mint"] .tab-btn:hover{border-color:var(--cv-accent)!important;color:var(--cv-accent-dk)!important}
+body[data-t="mint"] .tab-btn.active{background:linear-gradient(135deg,var(--cv-accent),var(--cv-accent-dk))!important;border-color:transparent!important;color:#fff!important;box-shadow:0 6px 16px rgba(63,174,147,.26)}
+
+/* 搜索框 */
+body[data-t="mint"] .singer-toolbar{background:rgba(244,251,247,.86)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding-top:8px}
+body[data-t="mint"] .singer-search-wrap{background:rgba(255,255,255,.92)!important;border:1px solid var(--cv-line)!important;border-radius:999px!important;padding:5px!important;box-shadow:0 8px 24px rgba(63,174,147,.08)}
+body[data-t="mint"] .singer-search-in{border:none!important;background:transparent!important;border-radius:999px!important;padding:8px 14px!important;color:var(--cv-text)!important}
+body[data-t="mint"] .singer-search-btn{border-radius:999px!important;background:linear-gradient(135deg,var(--cv-accent),var(--cv-accent-dk))!important;padding:8px 18px!important;box-shadow:0 4px 12px rgba(63,174,147,.24)}
+body[data-t="mint"] .search-box{gap:10px}
+body[data-t="mint"] .search-input{border:1px solid var(--cv-line)!important;border-radius:999px!important;background:#fff!important;padding:11px 18px!important;box-shadow:0 6px 18px rgba(63,174,147,.07)}
+body[data-t="mint"] .search-btn{border-radius:999px!important;background:linear-gradient(135deg,var(--cv-accent),var(--cv-accent-dk))!important;padding:10px 22px!important;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 6px 18px rgba(63,174,147,.24)}
+body[data-t="mint"] .batch-section,body[data-t="mint"] .playlist-section,body[data-t="mint"] .glow-box{background:rgba(255,255,255,.86)!important;border:1px solid rgba(63,174,147,.14)!important;border-radius:22px!important;box-shadow:0 12px 34px rgba(63,174,147,.07)!important}
+body[data-t="mint"] .batch-input{border:1px solid var(--cv-line)!important;border-radius:16px!important;background:#fff!important;box-shadow:0 6px 18px rgba(63,174,147,.06);padding:12px 16px!important}
+body[data-t="mint"] .batch-btn{border-radius:16px!important;background:linear-gradient(135deg,var(--cv-accent),var(--cv-accent-dk))!important;box-shadow:0 6px 16px rgba(63,174,147,.22);height:46px;align-self:flex-end;padding:0 22px!important}
+body[data-t="mint"] .batch-row{display:flex;gap:10px;align-items:flex-end}
+body[data-t="mint"] .batch-row .batch-input{flex:1;min-width:0;width:auto}
+
+/* A-Z 导航 */
+body[data-t="mint"] .singer-toolbar .az-link{color:var(--cv-sub)!important}
+body[data-t="mint"] .az-link.off{color:#c2d8d0!important}
+body[data-t="mint"] .az-link.az-active{background:var(--cv-accent)!important;color:#fff!important;border-radius:50%!important;box-shadow:0 3px 8px rgba(63,174,147,.28)}
+
+/* 歌手行 */
+body[data-t="mint"] .singer-row{background:rgba(255,255,255,.92)!important;border:1px solid rgba(63,174,147,.12)!important;border-radius:16px!important;box-shadow:0 4px 14px rgba(63,174,147,.05)!important}
+body[data-t="mint"] .singer-row:nth-child(2n){background:#fbfefc!important}
+body[data-t="mint"] .singer-row:hover{border-color:rgba(63,174,147,.4)!important;box-shadow:0 8px 22px rgba(63,174,147,.10)!important}
+body[data-t="mint"] .singer-row-avatar{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(63,174,147,.2)}
+body[data-t="mint"] .singer-row-btn{background:var(--cv-chip)!important;border:1px solid transparent!important;color:var(--cv-accent-dk)!important;border-radius:999px!important}
+body[data-t="mint"] .singer-row-btn:hover{background:linear-gradient(135deg,var(--cv-accent),var(--cv-accent-dk))!important;color:#fff!important}
+body[data-t="mint"] .singer-row-btn.disabled{background:var(--cv-chip)!important;color:var(--cv-sub)!important}
+
+/* 歌曲卡片 */
+body[data-t="mint"] .song-card{background:rgba(255,255,255,.92)!important;border:1px solid rgba(63,174,147,.12)!important;border-radius:16px!important;box-shadow:0 4px 16px rgba(63,174,147,.06)!important;padding:12px 14px!important}
+body[data-t="mint"] .song-card:nth-child(2n){background:#fbfefc!important}
+body[data-t="mint"] .song-card:hover{border-color:rgba(63,174,147,.45)!important;box-shadow:0 10px 24px rgba(63,174,147,.12)!important;transform:translateY(-2px)!important}
+body[data-t="mint"] .download-btn{background:linear-gradient(135deg,var(--cv-accent),var(--cv-accent-dk))!important;border-radius:999px!important;height:38px!important;min-width:78px!important;box-shadow:0 5px 14px rgba(63,174,147,.22)!important}
+body[data-t="mint"] .download-btn:hover{transform:translateY(-1px) scale(1.04)!important}
+
+/* 歌单 / 分页 / 其他 */
+body[data-t="mint"] .pl-card{background:transparent!important;border:1px solid transparent!important;border-bottom:1px dashed var(--cv-line)!important;border-radius:0!important;padding:13px 4px!important}
+body[data-t="mint"] .pl-card:last-child{border-bottom:none!important}
+body[data-t="mint"] .pl-card:nth-child(2n){background:transparent!important}
+body[data-t="mint"] .pl-card:hover{background:rgba(63,174,147,.04)!important;border-radius:14px!important;margin:0 -8px;padding:13px 12px!important}
+body[data-t="mint"] .pl-btn{background:var(--cv-chip)!important;border:1px solid transparent!important;color:var(--cv-accent-dk)!important;border-radius:999px!important}
+body[data-t="mint"] .pl-btn:hover{background:linear-gradient(135deg,var(--cv-accent),var(--cv-accent-dk))!important;color:#fff!important}
+body[data-t="mint"] .page-btn{background:#fff!important;border:1px solid var(--cv-line)!important;border-radius:999px!important;color:var(--cv-accent-dk)!important;box-shadow:0 3px 10px rgba(63,174,147,.06)}
+body[data-t="mint"] .page-btn:hover:not(:disabled){background:var(--cv-accent)!important;border-color:var(--cv-accent)!important;color:#fff!important}
+body[data-t="mint"] .toast{background:rgba(33,58,51,.92)!important;color:#fff!important;border:none!important;border-radius:999px!important;box-shadow:0 10px 30px rgba(33,58,51,.22)}
+body[data-t="mint"] .site-footer{border-top:none!important;background:transparent!important;padding-top:0!important}
+body[data-t="mint"] .site-footer::before{content:"";display:block;width:100%;max-width:740px;height:1px;margin:0 auto 14px;background:repeating-linear-gradient(to right,rgba(63,174,147,.30) 0 6px,transparent 6px 12px)}
+body[data-t="mint"] .site-footer .site-footer-copy,body[data-t="mint"] .site-footer .site-footer-link{color:var(--cv-sub)!important}
+body[data-t="mint"] .site-footer .site-footer-link:hover{color:var(--cv-accent-dk)!important}
+
+@media (max-width:380px){
+  body[data-t="mint"] .quote-box{display:none}
+}
+@media (max-width:600px){
+  .brand-mark{width:28px;height:28px;flex-basis:28px;font-size:16px;border-radius:9px}
+  .top-title{gap:7px}
+  #darkToggle{height:30px!important;padding:0 9px!important;font-size:11px!important;gap:4px}
+  #darkToggle .fb-icon{width:16px;height:16px;font-size:10px}
+  body[data-t="mint"] .top-header .tab-bar{gap:4px}
+  body[data-t="mint"] .tab-btn{flex:1 1 0!important;min-width:0;padding:7px 4px!important;font-size:11.5px!important}
+  body[data-t="mint"] .song-card{border-radius:14px!important;padding:10px!important}
+  body[data-t="mint"] .singer-row{border-radius:14px!important}
+  body[data-t="mint"] .batch-row{flex-direction:column;align-items:stretch}
+  body[data-t="mint"] .batch-row .batch-btn{align-self:stretch;height:44px}
+}
 </style>
 <!-- 百度统计 -->
 <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?fdbc24a7c27265ea9fc1518954eeec98";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>
 </head>
-<body>
+<body data-t="mint">
 
+<div class="music-notes" id="musicNotes" aria-hidden="true"></div>
 <div class="top-header">
   <div class="top-header-inner">
     <div class="top-row">
-      <div class="top-title">发现你的音乐</div>
+      <div class="top-title"><span class="brand-mark" aria-hidden="true">♫</span><span class="brand-text">发现你的音乐</span></div>
       <div class="quote-box" id="quoteBar">
         <span class="quote-track"><span id="quoteText">缺歌反馈👉</span></span>
       </div>
       <div class="top-actions">
         <a class="icon-btn" href="https://qun.qq.com/universal-share/share?ac=1&authKey=xewN0LjkUHW7ry5A40LuUPVBL3zYtVZ3%2FrBRtLorm%2F0Ab6Yu9ru4zsPrV8bEq5OZ&busi_data=eyJncm91cENvZGUiOiIxMTA3NTc5NjkwIiwidG9rZW4iOiI2QU5iNEJYWXpZQTg5TWpmTmRTcGYzZWVkMUNXU0g0UjUrcENmb3FtVnFvNHlLY1JNSnBVc2txc0dnRlB1dWVuIiwidWluIjoiMzE4MzY0MTY3In0%3D&data=k79_pOGRZTDBz9UCcr-ESdsAZYhVemyqga3fOp4gGXmppQtukxy0PnOflbCs5yKdF1Ev-jEMu4ceQF6vEqmW9Q&svctype=4&tempid=h5_group_info" target="_blank" title="加QQ群">👥</a>
-        <button class="icon-btn" id="darkToggle" onclick="toggleTheme()" title="切换网站风格（循环：浅色/暗夜/极光紫/奶油纸）">🌙</button>
+        <button class="icon-btn" id="darkToggle" onclick="toggleTheme()" title="切换网站风格">🌙</button>
       </div>
     </div>
     <div class="tab-bar">
@@ -3227,6 +3361,7 @@ function highlight(text, q) {
 }
 
 var THEMES=[
+  {id:'mint', icon:'♫', label:'小清新', name:'薄荷小清新'},
   {id:'graphite', icon:'◇', label:'石墨', name:'石墨银'},
   {id:'obsidian', icon:'✦', label:'曜石', name:'曜石金'},
   {id:'midnight', icon:'◈', label:'午夜', name:'午夜蓝'},
@@ -3236,9 +3371,9 @@ var THEMES=[
   {id:'cyan',     icon:'◉', label:'深空', name:'深空青'},
   {id:'ivory',    icon:'○', label:'象牙', name:'象牙白'}
 ];
-var DEFAULT_THEME='graphite';
+var DEFAULT_THEME='mint';
 // 老主题 id 映射到新主题，兼容旧 localStorage
-var OLD_THEME_MAP={'':'graphite','dark':'graphite','violet':'haze','paper':'ivory','light':'graphite','obsidian':'obsidian'};
+var OLD_THEME_MAP={'':'mint','dark':'graphite','violet':'haze','paper':'ivory','light':'mint','obsidian':'obsidian'};
 function applyTheme(id){
   if(OLD_THEME_MAP[id]) id=OLD_THEME_MAP[id];
   if(!THEMES.some(function(x){return x.id===id;})) id=DEFAULT_THEME;
@@ -3252,6 +3387,8 @@ function applyTheme(id){
     b.innerHTML='<span class="fb-icon">'+t.icon+'</span>'+t.label;
     b.title='切换网站风格（当前：'+t.name+'）';
   }
+  // 同步移动端状态栏/地址栏配色
+  try{var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute('content',getComputedStyle(document.body).backgroundColor);}catch(e){}
 }
 function toggleTheme(){
   var cur=localStorage.getItem('siteTheme')||'';
@@ -3298,18 +3435,22 @@ function escAttr(s) {
 }
 
 (function(){
-  var nts=['🎵','🎶','🎼','🎹','🎸','🎻','🎺','🎷','🥁','🎤'];
+  var nts=['♪','♫','♬','♩','♪','♫'];
   var c=document.getElementById('musicNotes');
-  if(c){
-    setInterval(function(){
-      var n=document.createElement('span');n.className='music-note';
-      n.textContent=nts[Math.floor(Math.random()*nts.length)];
-      n.style.left=Math.random()*100+'%';
-      n.style.animationDuration=(8+Math.random()*8)+'s';
-      c.appendChild(n);
-      setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n)},15000);
-    },1200);
-  }
+  if(!c)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  setInterval(function(){
+    if(document.hidden)return;
+    var n=document.createElement('span');
+    n.className='music-note'+(Math.random()>0.62?' alt':(Math.random()>0.5?' alt2':''));
+    n.textContent=nts[Math.floor(Math.random()*nts.length)];
+    n.setAttribute('aria-hidden','true');
+    n.style.left=(Math.random()*94+3)+'%';
+    n.style.fontSize=(13+Math.random()*10).toFixed(0)+'px';
+    n.style.animationDuration=(9+Math.random()*6).toFixed(1)+'s';
+    c.appendChild(n);
+    setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n)},16000);
+  },1700);
 })();
 
 window.addEventListener('DOMContentLoaded',function(){window.addEventListener('scroll',function(){var b=document.getElementById('backTop');if(b)b.style.display=window.scrollY>400?'flex':'none';});
